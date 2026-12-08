@@ -1,0 +1,140 @@
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(30px, 7vw, 104px);
+  align-items: center;
+}
+
+.split p {
+  margin-bottom: 22px;
+}
+
+.auction-art {
+  position: relative;
+  isolation: isolate;
+  min-height: 390px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 70% 20%, var(--plum-65), var(--plum-dark-70) 65%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auction-art>.eyebrow {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 2;
+}
+
+.auction-art img {
+  position: relative;
+  width: 95%;
+  z-index: 1;
+  animation: float 7s ease-in-out infinite;
+}
+
+.auction-orbit {
+  position: absolute;
+  top: 12%;
+  right: 18%;
+  height: 75%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--plum-16) 25.10%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px color-mix(in srgb, var(--white) 6.67%, transparent), 0 0 0 44px color-mix(in srgb, var(--white) 6.67%, transparent);
+  z-index: -1;
+}
+
+.auction-ticket {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  right: 22px;
+  background: color-mix(in srgb, var(--slate-05) 93.33%, transparent);
+  backdrop-filter: blur(15px);
+  padding: 18px;
+  border-radius: 15px;
+  z-index: 2;
+}
+
+.auction-ticket span, .auction-ticket small, .auction-ticket strong {
+  display: block;
+}
+
+.auction-ticket span {
+  font-size: 9px;
+  letter-spacing: .13em;
+  color: var(--plum-65);
+}
+
+.auction-ticket strong {
+  margin: 5px 0;
+  font-size: 19px;
+}
+
+.auction-ticket small {
+  font-size: 12px;
+  color: var(--plum-65);
+}
+
+.auction-art.wide {
+  margin-bottom: 26px;
+  min-height: 350px;
+}
+
+.auction-art.wide img {
+  max-width: 640px;
+}
+
+.mini-steps {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 30px;
+}
+
+.mini-steps span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.mini-steps b {
+  display: grid;
+  place-items: center;
+  background: var(--plum-08);
+  color: var(--car-teal);
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  font-size: 12px;
+}
+
+/* Responsive layout --------------------------------------------------- */
+
+@media (max-width:900px) {
+
+  .split {
+    gap: 32px;
+  }
+}
+
+@media (max-width:600px) {
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .auction-art {
+    min-height: 300px;
+  }
+
+  .auction-ticket {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+}

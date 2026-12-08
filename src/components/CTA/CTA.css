@@ -1,0 +1,44 @@
+.cta-wrap {
+  padding-top: 20px;
+}
+
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(45px, 7vw, 100px) 24px;
+  background: radial-gradient(ellipse at 50% 95%, var(--button-hover), var(--button-primary) 67%);
+  color: var(--white);
+  border-radius: 32px;
+}
+
+.cta h2 {
+  max-width: 760px;
+  margin: auto;
+}
+
+.cta p {
+  color: var(--slate-30);
+}
+
+.orb {
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--white) 13.33%, transparent);
+  box-shadow: 0 0 0 40px color-mix(in srgb, var(--white) 6.67%, transparent), 0 0 0 80px color-mix(in srgb, var(--white) 6.67%, transparent);
+  left: 14%;
+  top: 40%;
+  z-index: -1;
+}
+
+/* Responsive layout --------------------------------------------------- */
+
+@media (max-width:600px) {
+
+  .cta {
+    border-radius: 24px;
+  }
+}

@@ -1,0 +1,95 @@
+.form-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: clamp(30px, 7vw, 100px);
+  align-items: start;
+}
+
+.lead-form {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 26px;
+  display: grid;
+  gap: 20px;
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--plum-dark-70) 6.27%, transparent);
+}
+
+.form-title h2 {
+  font-size: 32px;
+}
+
+.form-title p {
+  font-size: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.lead-form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 650;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.lead-form input, .lead-form textarea, .lead-form select {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--slate-30);
+  border-radius: 10px;
+  background: var(--slate-05);
+  padding: 13px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.lead-form input:focus, .lead-form textarea:focus, .lead-form select:focus {
+  outline: 2px solid var(--button-hover);
+  outline-offset: 1px;
+}
+
+.lead-form textarea {
+  resize: vertical;
+}
+
+.lead-form .fineprint {
+  margin: 0;
+}
+
+.lead-form .fineprint a, .lead-form>a {
+  color: var(--car-teal);
+  text-decoration: underline;
+}
+
+.form-notice {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--slate-16);
+  font-size: 14px;
+  color: var(--button-primary);
+}
+
+/* Responsive layout --------------------------------------------------- */
+
+@media (max-width:900px) {
+
+  .form-layout {
+    gap: 32px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width:600px) {
+
+  .form-layout {
+    grid-template-columns: 1fr;
+  }
+}

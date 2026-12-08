@@ -1,0 +1,27 @@
+<script setup>
+import HeroSection from './HeroSection/HeroSection.vue';
+import Products from './Products/Products.vue';
+import ResellHub from './ResellHub/ResellHub.vue';
+import BusinessTools from './BusinessTools/BusinessTools.vue';
+import ThemeShowcase from './ThemeShowcase/ThemeShowcase.vue';
+import WhyVeyogo from './WhyVeyogo/WhyVeyogo.vue';
+import Solutions from './Solutions/Solutions.vue';
+import ComparisonSection from './ComparisonSection/ComparisonSection.vue';
+import Customers from './Customers/Customers.vue';
+import FAQ from '../../components/FAQ/FAQ.vue';
+import CTA from '../../components/CTA/CTA.vue';
+</script>
+
+<template>
+  <HeroSection />
+  <Products />
+  <ResellHub />
+  <BusinessTools />
+  <ThemeShowcase />
+  <WhyVeyogo />
+  <Solutions />
+  <ComparisonSection />
+  <Customers />
+  <FAQ />
+  <CTA />
+</template>

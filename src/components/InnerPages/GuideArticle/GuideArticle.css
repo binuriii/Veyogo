@@ -1,0 +1,16 @@
+.reading {
+  max-width: 800px;
+}
+
+.article-block {
+  border-bottom: 1px solid var(--line);
+  padding: 30px 0;
+}
+
+.article-block h2 {
+  font-size: 34px;
+}
+
+.spaced {
+  margin-top: 28px;
+}

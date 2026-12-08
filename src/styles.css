@@ -1,0 +1,580 @@
+/* ==========================================================================
+   VEYOGO — GLOBAL STYLES
+   Change the four main colours here. Component CSS uses these tokens.
+   ========================================================================== */
+
+/* 1. DESIGN TOKENS --------------------------------------------------------- */
+
+:root {
+  /* Main brand palette */
+  --button-primary: #4A2639;
+  --button-hover: #63364E;
+  --hero-wordmark: #879397;
+  --car-teal: #123B48;
+
+  /* Neutral surfaces and text */
+  --white: #FFFFFF;
+  --black: #000000;
+  --ink: #171B1D;
+  --muted: #5C666A;
+  --hero-background: #E6E9E9;
+  --line: #DCE2E2;
+  --soft: #F5F7F7;
+
+  /* Derived brand tints and shades */
+  --plum-08: color-mix(in srgb, var(--button-primary) 8%, var(--white));
+  --plum-16: color-mix(in srgb, var(--button-primary) 16%, var(--white));
+  --plum-22: color-mix(in srgb, var(--button-primary) 22%, var(--white));
+  --plum-30: color-mix(in srgb, var(--button-primary) 30%, var(--white));
+  --plum-40: color-mix(in srgb, var(--button-primary) 40%, var(--white));
+  --plum-50: color-mix(in srgb, var(--button-primary) 50%, var(--white));
+  --plum-65: color-mix(in srgb, var(--button-primary) 65%, var(--white));
+  --plum-80: color-mix(in srgb, var(--button-primary) 80%, var(--white));
+  --plum-90: color-mix(in srgb, var(--button-primary) 90%, var(--white));
+  --plum-dark-15: color-mix(in srgb, var(--button-primary) 85%, var(--black));
+  --plum-dark-30: color-mix(in srgb, var(--button-primary) 70%, var(--black));
+  --plum-dark-50: color-mix(in srgb, var(--button-primary) 50%, var(--black));
+  --plum-dark-70: color-mix(in srgb, var(--button-primary) 30%, var(--black));
+  --plum-base: var(--button-primary);
+  --teal-30: color-mix(in srgb, var(--car-teal) 30%, var(--white));
+  --teal-40: color-mix(in srgb, var(--car-teal) 40%, var(--white));
+  --teal-50: color-mix(in srgb, var(--car-teal) 50%, var(--white));
+  --teal-65: color-mix(in srgb, var(--car-teal) 65%, var(--white));
+  --teal-80: color-mix(in srgb, var(--car-teal) 80%, var(--white));
+  --teal-dark-15: color-mix(in srgb, var(--car-teal) 85%, var(--black));
+  --teal-dark-30: color-mix(in srgb, var(--car-teal) 70%, var(--black));
+  --teal-dark-50: color-mix(in srgb, var(--car-teal) 50%, var(--black));
+  --teal-dark-70: color-mix(in srgb, var(--car-teal) 30%, var(--black));
+  --slate-05: color-mix(in srgb, var(--hero-wordmark) 5%, var(--white));
+  --slate-08: color-mix(in srgb, var(--hero-wordmark) 8%, var(--white));
+  --slate-12: color-mix(in srgb, var(--hero-wordmark) 12%, var(--white));
+  --slate-16: color-mix(in srgb, var(--hero-wordmark) 16%, var(--white));
+  --slate-22: color-mix(in srgb, var(--hero-wordmark) 22%, var(--white));
+  --slate-30: color-mix(in srgb, var(--hero-wordmark) 30%, var(--white));
+  --slate-40: color-mix(in srgb, var(--hero-wordmark) 40%, var(--white));
+  --slate-50: color-mix(in srgb, var(--hero-wordmark) 50%, var(--white));
+  --slate-dark-70: color-mix(in srgb, var(--hero-wordmark) 30%, var(--black));
+
+  /* Status and illustration accents */
+  --status-success: #26765E;
+  --status-success-bg: #E5F7EF;
+  --status-danger-soft: #E9A7B1;
+  --status-warning: #E6C986;
+  --status-warning-soft: #F2E2AC;
+  --status-gold: #E4C291;
+
+  /* Typography — preserve the Veyogo font stack and sizing */
+  --font-primary: Inter, Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-wordmark: Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-h1: clamp(46px, 6.2vw, 91px);
+  --font-h2: clamp(34px, 4.1vw, 62px);
+  --font-h3: clamp(20px, 2vw, 29px);
+  --font-body: clamp(15px, 1.2vw, 18px);
+
+  /* Layout and spacing */
+  --container-max: 1320px;
+  --section-padding-x: clamp(18px, 4vw, 68px);
+  --section-padding-y: clamp(64px, 9vw, 132px);
+  --section-gap: clamp(28px, 4vw, 58px);
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+
+  /* Shapes and motion */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 100px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 0.18s var(--ease);
+  --t-base: 0.3s var(--ease);
+
+  /* Hero overlay: colour values preserve the original photographic shading */
+  --hero-shade-light: rgba(13, 24, 31, 0.05);
+  --hero-shade-mid: rgba(12, 22, 30, 0.33);
+  --hero-shade-dark: rgba(10, 19, 26, 0.85);
+
+  /* Compatibility aliases for shared components */
+  --brand: var(--button-primary);
+  --purple: var(--car-teal);
+  --lav: var(--plum-08);
+  --radius: var(--radius-lg);
+  --max: var(--container-max);
+}
+
+:root {
+  font-family: var(--font-primary);
+  color: var(--ink);
+  background: var(--white);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+/* 2. RESET --------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* 3. TYPOGRAPHY AND HEADINGS --------------------------------------------------------- */
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  font-weight: 650;
+}
+
+h1 {
+  font-size: var(--font-h1);
+}
+
+h2 {
+  font-size: var(--font-h2);
+}
+
+h3 {
+  font-size: var(--font-h3);
+}
+
+p {
+  line-height: 1.65;
+  color: var(--muted);
+  font-size: var(--font-body);
+}
+
+p+p {
+  margin-top: 14px;
+}
+
+h2+p, h3+p {
+  margin-top: 14px;
+}
+
+/* 4. SELECTION AND FOCUS --------------------------------------------------------- */
+
+::selection {
+  background: var(--plum-16);
+  color: var(--button-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--button-hover);
+  outline-offset: 4px;
+}
+
+/* 5. CONTAINER AND SECTION SPACING --------------------------------------------------------- */
+
+.container {
+  width: min(var(--max), calc(100% - 2 * var(--section-padding-x)));
+  margin-inline: auto;
+}
+
+.section {
+  padding: var(--section-padding-y) 0;
+}
+
+.soft {
+  background: var(--soft);
+}
+
+.dark-section {
+  background: var(--car-teal);
+  color: var(--white);
+}
+
+.dark-section p {
+  color: var(--slate-50);
+}
+
+.section-heading {
+  max-width: 850px;
+  margin-bottom: clamp(28px, 4vw, 58px);
+}
+
+.section-heading p {
+  max-width: 660px;
+}
+
+/* 6. LABELS --------------------------------------------------------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--car-teal);
+  margin-bottom: 17px;
+}
+
+.eyebrow.light {
+  color: var(--plum-30);
+}
+
+/* 7. BUTTONS AND LINKS --------------------------------------------------------- */
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.actions.center {
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 22px;
+  min-height: 50px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  white-space: normal;
+  font-weight: 650;
+  font-size: 14px;
+  transition: transform .25s, background .25s, box-shadow .25s;
+  text-align: center;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--plum-dark-50) 10.59%, transparent);
+}
+
+.btn.primary {
+  background: var(--button-primary);
+  color: var(--white);
+}
+
+.btn.primary:hover {
+  background: var(--button-hover);
+}
+
+.btn.white {
+  background: var(--white);
+  color: var(--button-primary);
+}
+
+.btn.glass {
+  background: color-mix(in srgb, var(--white) 4.31%, transparent);
+  color: var(--white);
+  border-color: color-mix(in srgb, var(--white) 25.10%, transparent);
+}
+
+.btn.outline {
+  border-color: var(--line);
+  color: var(--button-primary);
+}
+
+.btn.small {
+  padding: 11px 16px;
+  min-height: 42px;
+  font-size: 13px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--button-primary);
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.text-link svg, .linked-card>svg {
+  transition: transform .3s;
+}
+
+.text-link:hover svg, .linked-card:hover>svg {
+  transform: translate(3px, -3px);
+}
+
+.dark-section .text-link {
+  color: var(--plum-16);
+}
+
+/* 8. SHARED ICONS AND ACCESSIBILITY --------------------------------------------------------- */
+
+.symbol {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--plum-08);
+  color: var(--button-primary);
+  margin-bottom: 16px;
+}
+
+.symbol svg {
+  max-width: 70%;
+}
+
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background: var(--white);
+  padding: 12px;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* 9. CARDS AND GRIDS ------------------------------------------------------- */
+
+.four-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.clean-card, .price-card {
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  min-width: 0;
+}
+
+.clean-card h3 {
+  font-size: clamp(20px, 1.9vw, 27px);
+}
+
+.clean-card p {
+  font-size: 15px;
+}
+
+.clean-card .preview {
+  margin-bottom: 20px;
+}
+
+.clean-card small {
+  display: block;
+  color: var(--muted);
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.linked-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+
+.linked-card:hover {
+  border-color: var(--plum-40);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--plum-base) 6.27%, transparent);
+  transform: translateY(-4px);
+}
+
+.linked-card>svg {
+  margin-top: auto;
+  padding-top: 15px;
+  width: 24px;
+  height: 39px;
+  color: var(--car-teal);
+}
+
+/* 10. LISTS ---------------------------------------------------------------- */
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+  display: grid;
+  gap: 13px;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: var(--plum-90);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.check-list li svg {
+  color: var(--car-teal);
+  flex-shrink: 0;
+}
+
+/* 11. ANIMATIONS ----------------------------------------------------------- */
+
+.reveal-ready:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+[data-reveal] {
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal-ready.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatDash {
+  0%, 100% {
+    transform: perspective(1200px) rotateY(-10deg) rotateX(4deg) translateY(0);
+  }
+
+  50% {
+    transform: perspective(1200px) rotateY(-10deg) rotateX(4deg) translateY(-12px);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .55;
+  }
+}
+
+@keyframes halo {
+  50% {
+    transform: scale(1.04);
+    opacity: .6;
+  }
+}
+
+@keyframes carIn {
+  from {
+    opacity: 0;
+    transform: translateX(70px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 12. RESPONSIVE LAYOUT AND REDUCED MOTION --------------------------------------------------- */
+
+@media (max-width: 1120px) {
+  .four-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .four-grid {
+    gap: 10px;
+  }
+
+  .clean-card {
+    padding: 17px;
+  }
+
+  .four-grid .clean-card h3 {
+    font-size: 19px;
+  }
+
+  .four-grid .clean-card p {
+    font-size: 13px;
+  }
+
+  .btn {
+    padding: 13px 17px;
+    font-size: 13px;
+    min-height: 46px;
+  }
+
+  .actions {
+    gap: 9px;
+  }
+
+  .section-heading {
+    margin-bottom: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-ready:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+}

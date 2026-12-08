@@ -1,0 +1,401 @@
+/* Full-width photographic hero and scroll animations. */
+
+.editorial-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(600px, calc(100svh - 76px), 980px);
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+  overflow: hidden;
+  color: var(--white);
+  background: var(--hero-background);
+}
+
+.editorial-hero__scene, .editorial-hero__picture, .editorial-hero__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.editorial-hero__scene {
+  z-index: -1;
+}
+
+.editorial-hero__picture {
+  overflow: hidden;
+  animation: editorial-photo-in 1.35s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.editorial-hero__photo, .editorial-hero__foreground {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.editorial-hero__photo {
+  z-index: 0;
+}
+
+.editorial-hero__wordmark {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 1%;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: var(--hero-wordmark);
+  opacity: .62;
+  font-family: var(--font-wordmark);
+  font-size: 300px;
+  font-weight: 500;
+  letter-spacing: -.075em;
+  animation: editorial-word-in 1.05s .08s cubic-bezier(.2, .75, .2, 1) both;
+}
+
+.editorial-hero__foreground {
+  z-index: 2;
+}
+
+.editorial-hero__shade {
+  z-index: 3;
+  background: linear-gradient(180deg, transparent 40%, var(--hero-shade-light) 57%, var(--hero-shade-mid) 73%, var(--hero-shade-dark) 100%);
+}
+
+.editorial-hero__content {
+  width: 100%;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .85fr);
+  align-items: end;
+  gap: clamp(28px, 6vw, 120px);
+  padding: clamp(24px, 3.2vw, 54px);
+}
+
+.editorial-hero h1 {
+  max-width: 850px;
+  font-size: clamp(38px, 4.2vw, 74px);
+  line-height: 1.02;
+  letter-spacing: -.065em;
+  font-weight: 500;
+  color: var(--white);
+  margin: 0;
+  text-wrap: balance;
+  animation: editorial-content-in .85s .3s both;
+}
+
+.editorial-hero__aside {
+  justify-self: end;
+  max-width: 520px;
+  animation: editorial-content-in .85s .48s both;
+}
+
+.editorial-hero__aside p {
+  color: var(--white);
+  font-size: clamp(13px, 1.1vw, 17px);
+  line-height: 1.48;
+  letter-spacing: -.025em;
+  margin: 0;
+}
+
+.editorial-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.editorial-hero__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 12px 18px;
+  min-height: 43px;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .25s, color .25s, transform .25s;
+}
+
+.editorial-hero__button--primary {
+  background: var(--button-primary);
+}
+
+.editorial-hero__button--primary:hover {
+  background: var(--button-hover);
+  transform: translateY(-2px);
+}
+
+.editorial-hero__button--secondary {
+  border-color: color-mix(in srgb, var(--white) 61.18%, transparent);
+  background: color-mix(in srgb, var(--teal-dark-50) 12.55%, transparent);
+}
+
+.editorial-hero__button--secondary:hover {
+  background: var(--white);
+  color: var(--button-primary);
+  transform: translateY(-2px);
+}
+
+@keyframes editorial-photo-in {
+  from {
+    opacity: .75;
+    transform: scale(1.035);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes editorial-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: .62;
+    transform: translateY(0);
+  }
+}
+
+@keyframes editorial-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .editorial-hero {
+    min-height: 660px;
+  }
+
+  .editorial-hero__wordmark {
+    top: 6%;
+  }
+
+  .editorial-hero__content {
+    gap: 25px;
+    grid-template-columns: 1.1fr 1fr;
+  }
+
+  .editorial-hero h1 {
+    font-size: clamp(35px, 4.7vw, 55px);
+  }
+}
+
+@media (max-width: 650px) {
+  .site-header--editorial .nav-shell {
+    height: 65px;
+  }
+
+  .editorial-hero {
+    min-height: max(640px, calc(100svh - 65px));
+  }
+
+  .editorial-hero__picture {
+    bottom: auto;
+    height: 62%;
+  }
+
+  .editorial-hero__photo, .editorial-hero__foreground {
+    object-position: center 58%;
+  }
+
+  .editorial-hero__wordmark {
+    top: 5%;
+  }
+
+  .editorial-hero__shade {
+    background: linear-gradient(180deg, transparent 29%, color-mix(in srgb, var(--teal-dark-70) 9.41%, transparent) 43%, color-mix(in srgb, var(--teal-dark-50) 85.10%, transparent) 57%, var(--teal-dark-30) 65%, var(--teal-dark-50) 100%);
+  }
+
+  .editorial-hero__content {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 20px 20px 28px;
+  }
+
+  .editorial-hero h1 {
+    max-width: 500px;
+    font-size: clamp(34px, 8.5vw, 52px);
+    text-wrap: initial;
+  }
+
+  .editorial-hero__aside {
+    justify-self: start;
+  }
+
+  .editorial-hero__aside p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .editorial-hero__actions {
+    margin-top: 17px;
+  }
+
+  .editorial-hero__button {
+    padding: 11px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-hero *, .editorial-hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Scroll chapter: keeps the full-width hero and reveals the wordmark in place. */
+
+.editorial-hero-track {
+  --hero-pin-top: 76px;
+  --hero-scroll-distance: 0px;
+  position: relative;
+  display: flow-root;
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  padding-bottom: var(--hero-scroll-distance);
+}
+
+.editorial-hero-track .editorial-hero {
+  --hero-word-y: 0px;
+  --hero-word-scale: 1;
+  --hero-car-y: 0px;
+  --hero-car-scale: 1;
+  --hero-car-turn: 0deg;
+  --hero-car-roll: 0deg;
+  --hero-clean: 0;
+  margin-bottom: 0;
+}
+
+/* The scroll spacer is part of the sticky containing block, not a separate section. */
+
+.editorial-hero-track.is-pinned {
+  padding-bottom: 0;
+}
+
+.editorial-hero-track.is-pinned::after {
+  content: "";
+  display: block;
+  height: var(--hero-scroll-distance);
+}
+
+.editorial-hero-track.is-pinned .editorial-hero {
+  position: sticky;
+  top: var(--hero-pin-top);
+}
+
+.editorial-hero__clean {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 54%;
+  z-index: 0;
+  opacity: var(--hero-clean);
+}
+
+.editorial-hero__picture {
+  perspective: 1600px;
+}
+
+.editorial-hero__wordmark {
+  top: -3%;
+  left: 3%;
+  width: 94%;
+  transform-origin: 50% 0;
+  transform: translate3d(0, var(--hero-word-y), 0) scale(var(--hero-word-scale));
+  animation: none;
+  will-change: transform;
+  /* Keep the original grey typography; only the wordmark gets smaller. */
+}
+
+.editorial-hero__wordmark text {
+  animation: editorial-name-enter 1.05s .08s cubic-bezier(.2, .75, .2, 1) both;
+}
+
+@keyframes editorial-name-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editorial-hero__foreground {
+  transform-origin: 50% 63%;
+  transform: translate3d(0, var(--hero-car-y), 0) rotateY(var(--hero-car-turn)) rotateZ(var(--hero-car-roll)) scale(var(--hero-car-scale));
+  will-change: transform;
+}
+
+@media (max-width:900px) {
+  .editorial-hero__wordmark {
+    top: 3%;
+  }
+}
+
+@media (max-width:650px) {
+  .editorial-hero__wordmark {
+    top: 2%;
+  }
+
+  .editorial-hero__clean {
+    object-position: center 58%;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .editorial-hero-track {
+    padding-bottom: 0 !important;
+  }
+
+  .editorial-hero-track::after {
+    display: none !important;
+  }
+
+  .editorial-hero-track.is-pinned .editorial-hero {
+    position: relative;
+    top: auto;
+  }
+
+  .editorial-hero__foreground, .editorial-hero__wordmark {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .editorial-hero__clean {
+    opacity: 0 !important;
+  }
+}
+

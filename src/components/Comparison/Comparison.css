@@ -1,0 +1,50 @@
+.compare-scroll {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.compare {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 560px;
+  text-align: left;
+  font-size: 15px;
+}
+
+.compare th, .compare td {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.compare thead th {
+  font-weight: 700;
+  background: var(--slate-08);
+}
+
+.compare tbody th {
+  font-weight: 650;
+}
+
+.compare td:last-child, .compare th:last-child {
+  background: var(--slate-16);
+}
+
+.compare td svg {
+  display: inline;
+  vertical-align: middle;
+  color: var(--car-teal);
+  margin-right: 5px;
+}
+
+.fineprint {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--plum-65);
+  margin-top: 20px;
+}
+
+.compare-scroll .fineprint {
+  margin: 12px 22px;
+}

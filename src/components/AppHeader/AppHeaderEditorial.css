@@ -1,0 +1,58 @@
+/* Home-page header overrides. Loaded after shared responsive rules. */
+
+body:has(.site-header--editorial) {
+  background: var(--white);
+}
+
+.site-header.site-header--editorial {
+  margin: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: var(--hero-background);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.site-header--editorial .nav-shell {
+  width: calc(100% - clamp(28px, 4.2vw, 78px));
+  max-width: none;
+  height: 76px;
+}
+
+.site-header--editorial .brand img {
+  width: clamp(120px, 11vw, 174px);
+}
+
+.site-header--editorial .nav-links, .site-header--editorial .nav-actions {
+  gap: clamp(12px, 1.4vw, 25px);
+}
+
+.site-header--editorial .nav-links > a, .site-header--editorial .nav-links > button, .site-header--editorial .login {
+  font-size: 13px;
+  color: var(--plum-dark-50);
+  font-weight: 550;
+}
+
+.site-header--editorial .nav-actions .btn {
+  border-radius: 5px;
+  min-height: 40px;
+  background: var(--button-primary);
+}
+
+@media (min-width:1151px) {
+  .site-header--editorial .nav-links > :is(a, button) + :is(a, button)::before {
+    content: "·";
+    position: absolute;
+    left: calc(-1 * clamp(8px, .8vw, 15px));
+    color: var(--slate-dark-70);
+  }
+
+  .site-header--editorial .nav-links > :is(a, button) {
+    position: relative;
+  }
+}
+
+.site-header--editorial .nav-actions .btn:hover {
+  background: var(--button-hover);
+}
