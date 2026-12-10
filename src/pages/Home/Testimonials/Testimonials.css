@@ -4,11 +4,11 @@
   --ts-radius: 28px;
   --ts-w: 324px;
   --ts-gap: 26px;
-  --ts-bg: #f7f7f7;
+  --ts-bg: #ffffff;
   --ts-ink: var(--ink, #111);
   --ts-star: #e8962f;
 
-  padding: clamp(56px, 7vw, 96px) 0 clamp(56px, 7vw, 96px);
+  padding: clamp(10vh, 4vw, 15vh) 0;
   background: var(--ts-bg);
   color: var(--ts-ink);
   overflow: hidden;
