@@ -57,7 +57,7 @@ export const showcaseContent = {
         cta: 'Start free trial',
         ctaHref: '/free-trial',
         note: '*Pick make, model and year once. Every page shows only the parts that fit.',
-        image: pick('partsImage'),
+        image: pick('partsImage1'),
         checklist: [
             { text: 'Select the make', done: true },
             { text: 'Select the model', done: true },
