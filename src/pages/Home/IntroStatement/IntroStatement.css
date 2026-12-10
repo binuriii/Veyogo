@@ -1,0 +1,100 @@
+/* Home — editorial statement immediately after the hero fade. */
+.intro-statement {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: clamp(64px, 8vw, 132px) 0 clamp(16px, 2.5vw, 40px);
+  background: var(--white, #FFFFFF);
+  border: 0;
+  box-shadow: none;
+}
+
+.intro-statement__container {
+  width: min(100% - 2 * var(--section-padding-x, 24px), 1160px);
+  margin-inline: auto;
+}
+
+.intro-statement__heading {
+  max-width: 1120px;
+  margin: 0 auto;
+  color: var(--ink, #171B1D);
+  font-family: var(--font-primary, Inter, sans-serif);
+  font-size: clamp(30px, 3.65vw, 58px);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.045em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.intro-statement__item {
+  display: inline-block;
+  vertical-align: baseline;
+  opacity: 1;
+}
+
+/* Inline photo capsule and a small growth illustration. */
+.intro-statement__photo {
+  display: inline-block;
+  width: 1.9em;
+  height: 0.92em;
+  max-width: none;
+  border-radius: var(--radius-pill, 999px);
+  object-fit: cover;
+  object-position: center 61%;
+  vertical-align: -0.12em;
+}
+
+.intro-statement__icon {
+  display: inline-block;
+  width: 1.18em;
+  height: 0.96em;
+  vertical-align: -0.15em;
+}
+
+/* One-time word-by-word reveal, triggered on entering the viewport. */
+.intro-statement__heading.is-ready:not(.is-visible) .intro-statement__item {
+  opacity: 0;
+  transform: translateY(0.35em);
+  filter: blur(4px);
+}
+
+.intro-statement__heading.is-ready.is-visible .intro-statement__item {
+  animation: intro-word-reveal 0.65s var(--ease, ease-out) both;
+  animation-delay: calc(var(--word-index, 0) * 55ms);
+}
+
+@keyframes intro-word-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (max-width: 650px) {
+  .intro-statement {
+    padding-top: clamp(48px, 12vw, 72px);
+    padding-bottom: 16px;
+  }
+
+  .intro-statement__heading {
+    font-size: clamp(26px, 6.5vw, 40px);
+    line-height: 1.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-statement__heading .intro-statement__item {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

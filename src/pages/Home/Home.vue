@@ -10,13 +10,17 @@ import ComparisonSection from './ComparisonSection/ComparisonSection.vue';
 import Customers from './Customers/Customers.vue';
 import FAQ from '../../components/FAQ/FAQ.vue';
 import CTA from '../../components/CTA/CTA.vue';
+import IntroStatement from './IntroStatement/IntroStatement.vue';
+import PhoneShowcase from './PhoneShowcase/PhoneShowcase.vue';
 import ProductShowcase from './ProductShowcase/ProductShowcase.vue';
+
 </script>
 
 <template>
   <HeroSection />
-  <ProductShowcase/>
-  <Products />
+  <IntroStatement />
+  <PhoneShowcase />
+  <ProductShowcase />
   <ResellHub />
   <BusinessTools />
   <ThemeShowcase />

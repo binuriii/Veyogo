@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VEYOGO — GLOBAL STYLES
+   VEYOGO â€” GLOBAL STYLES
    Change the four main colours here. Component CSS uses these tokens.
    ========================================================================== */
 
@@ -63,7 +63,7 @@
   --status-warning-soft: #F2E2AC;
   --status-gold: #E4C291;
 
-  /* Typography — preserve the Veyogo font stack and sizing */
+  /* Typography â€” preserve the Veyogo font stack and sizing */
   --font-primary: Inter, Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-wordmark: Inter, "Helvetica Neue", Arial, sans-serif;
   --font-h1: clamp(46px, 6.2vw, 91px);
