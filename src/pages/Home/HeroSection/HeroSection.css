@@ -399,3 +399,73 @@
   }
 }
 
+/* Subtle seamless fade from the hero into the products section. */
+.editorial-hero {
+  --hero-fade-height: clamp(44px, 4.5vw, 76px);
+  --hero-fade-color: var(--white, #ffffff);
+}
+
+.editorial-hero::before,
+.editorial-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--hero-fade-height);
+  pointer-events: none;
+}
+
+/* Light blur, gradually introduced at the very bottom. */
+.editorial-hero::before {
+  z-index: 0;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 100%);
+}
+
+/* Soft fade with a completely white bottom edge. */
+.editorial-hero::after {
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--hero-fade-color) 6%, transparent) 20%,
+    color-mix(in srgb, var(--hero-fade-color) 30%, transparent) 44%,
+    color-mix(in srgb, var(--hero-fade-color) 75%, transparent) 72%,
+    var(--hero-fade-color) 94%,
+    var(--hero-fade-color) 100%
+  );
+}
+
+/* Keep the headline and buttons above the fade. */
+.editorial-hero__content {
+  z-index: 2;
+  padding-bottom: clamp(42px, 4.3vw, 72px);
+}
+
+/* Match both surfaces and remove any dividing edge. */
+.editorial-hero-track,
+.editorial-hero-track + #products {
+  background: var(--white, #ffffff);
+  border: 0;
+  box-shadow: none;
+}
+
+.editorial-hero-track + #products {
+  margin-top: 0;
+}
+
+@media (max-width: 650px) {
+  .editorial-hero {
+    --hero-fade-height: 36px;
+  }
+
+  .editorial-hero::before {
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  .editorial-hero__content {
+    padding-bottom: 40px;
+  }
+}
