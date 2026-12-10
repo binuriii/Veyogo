@@ -12,13 +12,15 @@ import FAQ from '../../components/FAQ/FAQ.vue';
 import CTA from '../../components/CTA/CTA.vue';
 import IntroStatement from './IntroStatement/IntroStatement.vue';
 import PhoneShowcase from './PhoneShowcase/PhoneShowcase.vue';
+import ProductShowcase from './ProductShowcase/ProductShowcase.vue';
+
 </script>
 
 <template>
   <HeroSection />
   <IntroStatement />
   <PhoneShowcase />
-  <Products />
+  <ProductShowcase />
   <ResellHub />
   <BusinessTools />
   <ThemeShowcase />
