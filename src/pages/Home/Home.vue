@@ -13,6 +13,7 @@ import CTA from '../../components/CTA/CTA.vue';
 import IntroStatement from './IntroStatement/IntroStatement.vue';
 import PhoneShowcase from './PhoneShowcase/PhoneShowcase.vue';
 import ProductShowcase from './ProductShowcase/ProductShowcase.vue';
+import Testimonials from './Testimonials/Testimonials.vue';
 
 </script>
 
@@ -21,13 +22,14 @@ import ProductShowcase from './ProductShowcase/ProductShowcase.vue';
   <IntroStatement />
   <PhoneShowcase />
   <ProductShowcase />
-  <ResellHub />
-  <BusinessTools />
-  <ThemeShowcase />
-  <WhyVeyogo />
-  <Solutions />
-  <ComparisonSection />
-  <Customers />
+  <Testimonials/>
+  <!-- <ResellHub /> -->
+  <!-- <BusinessTools /> -->
+  <!-- <ThemeShowcase /> -->
+  <!-- <WhyVeyogo /> -->
+  <!-- <Solutions /> -->
+  <!-- <ComparisonSection /> -->
+  <!-- <Customers /> -->
   <FAQ />
   <CTA />
 </template>
