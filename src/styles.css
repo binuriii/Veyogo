@@ -72,10 +72,12 @@
   --font-body: clamp(15px, 1.2vw, 18px);
 
   /* Layout and spacing */
-  --container-max: 1320px;
-  --section-padding-x: clamp(18px, 4vw, 68px);
-  --section-padding-y: clamp(64px, 9vw, 132px);
-  --section-gap: clamp(28px, 4vw, 58px);
+  /* Layout and spacing */
+  /* Layout and spacing */
+--container-max: 1380px;
+--section-padding-x: clamp(16px, 3vw, 48px);
+--section-padding-y: clamp(64px, 9vw, 132px);
+--section-gap: clamp(28px, 4vw, 58px);
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
