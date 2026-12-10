@@ -677,6 +677,7 @@
 .ps-insights .ps-card__text {
   color: rgb(255 255 255 / .62);
   opacity: 1;
+  padding-bottom: 4vh;
 }
 
 .ps-glance {
