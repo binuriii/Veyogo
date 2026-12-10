@@ -28,7 +28,7 @@
   /* Brand hover for the button */
   --ps-hover: #63364e;
 
-  padding: clamp(10vh, 4vw, 15vh) 0;
+  padding: clamp(9vh, 4vw, 9vh) 0;
   background: var(--ps-bg);
   color: var(--ps-ink);
 }

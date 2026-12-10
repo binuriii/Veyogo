@@ -1,14 +1,13 @@
-/* Testimonials: heading + trust badge, full-bleed auto-scrolling image cards. */
-
 .ts {
   --ts-radius: 28px;
-  --ts-w: 324px;
-  --ts-gap: 26px;
+  --ts-w: clamp(260px, 28vw, 460px);
+  --ts-h: calc(var(--ts-w) * 1.265);
+  --ts-gap: clamp(16px, 2vw, 32px);
   --ts-bg: #ffffff;
   --ts-ink: var(--ink, #111);
   --ts-star: #e8962f;
 
-  padding: clamp(10vh, 4vw, 15vh) 0;
+  padding: clamp(9vh, 4vw, 9vh) 0;
   background: var(--ts-bg);
   color: var(--ts-ink);
   overflow: hidden;
@@ -27,9 +26,18 @@
   margin-bottom: clamp(36px, 5vw, 64px);
 }
 
+.ts__pill {
+  display: inline-block;
+  padding: 9px 20px;
+  border: 1px solid #e3e3e3;
+  border-radius: 100px;
+  font-size: 14px;
+  background: #fff;
+}
+
 .ts__head h2 {
   max-width: 640px;
-  margin: 0;
+  margin: 18px 0 0;
   font-size: clamp(36px, 4.4vw, 58px);
   line-height: 1.05;
   letter-spacing: -.05em;
@@ -40,6 +48,9 @@
 /* ---------- Trust badge ---------- */
 
 .ts-trust {
+  --face: 40px;
+  --pitch: 32px; /* face width minus overlap */
+
   display: grid;
   justify-items: center;
   gap: 8px;
@@ -56,17 +67,39 @@
 
 .ts-trust__faces {
   display: flex;
+  align-items: center;
+}
+
+/* Shows `--vis` avatars; the strip slides left inside it */
+.ts-trust__window {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: calc(var(--face) + var(--pitch) * (var(--vis, 3) - 1));
+  height: var(--face);
+  overflow: hidden;
+}
+
+.ts-trust__strip {
+  display: flex;
+  width: max-content;
   margin: 0;
   padding: 0;
   list-style: none;
+  transition: transform .7s cubic-bezier(.65, 0, .25, 1);
 }
 
-.ts-trust__faces li {
+.ts-trust__strip.is-still {
+  transition: none;
+}
+
+.ts-trust__strip li {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-left: -8px;
+  flex: none;
+  width: var(--face);
+  height: var(--face);
+  margin-right: calc(var(--pitch) - var(--face));
   border: 2px solid var(--ts-bg);
   border-radius: 50%;
   overflow: hidden;
@@ -76,21 +109,63 @@
   font-weight: 500;
 }
 
-.ts-trust__faces li:first-child { margin-left: 0; background: #2d4a63; }
+.ts-trust__strip li[data-tone="0"] { background: #2d4a63; }
 
-.ts-trust__faces li:nth-child(2) { background: #5a2a22; }
+.ts-trust__strip li[data-tone="1"] { background: #5a2a22; }
 
-.ts-trust__faces li:nth-child(3) { background: #4a3f52; }
+.ts-trust__strip li[data-tone="2"] { background: #4a3f52; }
 
-.ts-trust__faces img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.ts-trust__strip li[data-tone="3"] { background: #3d5a3a; }
+
+.ts-trust__strip li.has-img {
+  background: #e9e9e9;
 }
 
-.ts-trust__faces .ts-trust__more {
+.ts-trust__strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* works for jpg, png, webp and svg */
+}
+
+/* Black badge: fixed "+", rolling digits */
+.ts-count {
+  position: relative;
+  z-index: 2; /* above the transformed avatar strip so it is never cut */
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--face);
+  height: var(--face);
+  margin-left: -8px;
+  padding: 0 11px;
+  border: 2px solid var(--ts-bg);
+  border-radius: 100px;
   background: #111;
-  font-size: 14px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.ts-count__reel {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.ts-count__col {
+  display: block;
+  transition: transform .7s cubic-bezier(.65, 0, .25, 1);
+}
+
+.ts-count__col i {
+  display: block;
+  height: 1em;
+  font-style: normal;
+  line-height: 1;
+  text-align: center;
 }
 
 .ts-trust__stars {
@@ -124,17 +199,19 @@
   animation-play-state: paused;
 }
 
-/* margin (not gap) so that moving by 50% repeats perfectly */
-.ts-card {
+/* margin (not gap) so that moving by 50% repeats perfectly.
+   Spacing lives on the inner blocks (not on the li) so a global `li` rule can never remove it. */
+.ts .ts-card {
   position: relative;
+  box-sizing: border-box;
   flex: none;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   width: var(--ts-w);
-  aspect-ratio: 324 / 409;
-  margin-right: var(--ts-gap);
-  padding: 30px 34px 32px;
+  height: var(--ts-h);
+  margin: 0 var(--ts-gap) 0 0;
+  padding: 0;
   border-radius: var(--ts-radius);
   overflow: hidden;
   isolation: isolate;
@@ -150,7 +227,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgb(0 0 0 / .35) 0, rgb(0 0 0 / 0) 28%, rgb(0 0 0 / .1) 55%, rgb(10 8 8 / .88) 100%);
+  background: linear-gradient(180deg, rgb(0 0 0 / .35) 0, rgb(0 0 0 / 0) 28%, rgb(0 0 0 / .1) 52%, rgb(10 8 8 / .9) 100%);
   pointer-events: none;
 }
 
@@ -171,49 +248,63 @@
   object-fit: cover;
 }
 
+/* Top line: name in bold white, role in ash */
 .ts-card__who {
   display: flex;
   align-items: baseline;
   gap: 8px;
   margin: 0;
+  padding: 34px 36px 0;
   white-space: nowrap;
 }
 
 .ts-card__who strong {
+  flex: none;
   font-size: 18px;
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: -.02em;
+  color: #fff;
 }
 
 .ts-card__who i {
+  flex: none;
   font-style: normal;
-  opacity: .6;
+  color: #fafafa;
 }
 
 .ts-card__who span {
+  min-width: 0;
   font-size: 14px;
+  font-weight: 400;
   letter-spacing: -.01em;
-  color: rgb(255 255 255 / .72);
+  color: #fafafa;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+/* Bottom text */
+.ts-card__body {
+  padding: 0 36px 44px;
+}
+
 .ts-card__body b {
   display: block;
-  margin-bottom: 6px;
-  font-size: 40px;
+  margin-bottom: 8px;
+  font-size: 36px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -.045em;
+  color: #fff;
 }
 
 .ts-card__body p {
   margin: 0;
-  max-width: 260px;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -.025em;
+  line-height: 1.28;
+  letter-spacing: -.02em;
+  color: #fff;
+  white-space: pre-line;
 }
 
 @keyframes ts-marquee {
@@ -235,7 +326,8 @@
 
 @media (max-width: 600px) {
   .ts {
-    --ts-w: 264px;
+    --ts-w: 276px;
+    --ts-h: 420px;
     --ts-gap: 16px;
     --ts-radius: 22px;
   }
@@ -244,8 +336,12 @@
     width: calc(100% - 32px);
   }
 
-  .ts-card {
-    padding: 24px 22px 26px;
+  .ts-card__who {
+    padding: 26px 24px 0;
+  }
+
+  .ts-card__body {
+    padding: 0 24px 32px;
   }
 
   .ts-card__body p {
@@ -253,7 +349,7 @@
   }
 
   .ts-card__body b {
-    font-size: 32px;
+    font-size: 30px;
   }
 }
 
@@ -265,5 +361,9 @@
 
   .ts-rail {
     overflow-x: auto;
+  }
+
+  .ts-trust__strip, .ts-count__col {
+    transition: none;
   }
 }

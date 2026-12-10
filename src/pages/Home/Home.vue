@@ -23,13 +23,13 @@ import Testimonials from './Testimonials/Testimonials.vue';
   <PhoneShowcase />
   <ProductShowcase />
   <Testimonials/>
-  <ResellHub />
-  <BusinessTools />
-  <ThemeShowcase />
-  <WhyVeyogo />
-  <Solutions />
-  <ComparisonSection />
-  <Customers />
+  <!-- <ResellHub /> -->
+  <!-- <BusinessTools /> -->
+  <!-- <ThemeShowcase /> -->
+  <!-- <WhyVeyogo /> -->
+  <!-- <Solutions /> -->
+  <!-- <ComparisonSection /> -->
+  <!-- <Customers /> -->
   <FAQ />
   <CTA />
 </template>
