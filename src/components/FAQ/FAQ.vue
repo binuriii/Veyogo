@@ -1,5 +1,5 @@
 <script setup>
-import { faqContent as c, useFaq } from './Faq.js';
+import { faqContent as c, useFaq } from './FAQ.js';
 import './Faq.css';
 
 const { active, toggle } = useFaq();
