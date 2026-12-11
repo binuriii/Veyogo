@@ -1,32 +1,43 @@
 <script setup>
-import { heroContent, cleanStudio, showroom, vehicleLayer, useHeroSection } from './HeroSection.js';
-const { track, hero } = useHeroSection();
+import { heroContent as c, useHero } from './HeroSection.js';
+import './HeroSection.css';
+
+const { root, armed, shown } = useHero();
 </script>
 
 <template>
-  <div ref="track" class="editorial-hero-track">
-    <section ref="hero" class="editorial-hero" aria-labelledby="veyogo-hero-title">
-      <div class="editorial-hero__scene" aria-hidden="true">
-        <div class="editorial-hero__picture">
-          <img class="editorial-hero__photo" :src="showroom" alt="" fetchpriority="high" decoding="async" width="1536" height="1024" />
-          <img class="editorial-hero__clean" :src="cleanStudio" alt="" decoding="async" width="1536" height="1024" />
-          <svg class="editorial-hero__wordmark" viewBox="0 0 1500 340" preserveAspectRatio="xMidYMin meet" focusable="false">
-            <text x="750" y="265" text-anchor="middle" textLength="1430" lengthAdjust="spacingAndGlyphs">{{ heroContent.wordmark }}</text>
-          </svg>
-          <img class="editorial-hero__foreground" :src="vehicleLayer" alt="" decoding="async" width="1536" height="1024" />
+  <section
+    ref="root"
+    class="hr"
+    :class="{ 'is-armed': armed, 'is-in': shown }"
+    aria-labelledby="hr-title"
+  >
+    <div class="hr__inner">
+      <div class="hr-card">
+        <!-- Background photo with a slow push-in -->
+        <div class="hr-card__bg" aria-hidden="true">
+          <img v-if="c.image" :src="c.image" :alt="c.imageAlt" decoding="async" fetchpriority="high" />
         </div>
-        <div class="editorial-hero__shade"></div>
-      </div>
-      <div class="editorial-hero__content">
-        <h1 id="veyogo-hero-title">{{ heroContent.title }}</h1>
-        <div class="editorial-hero__aside">
-          <p>{{ heroContent.description }}</p>
-          <div class="editorial-hero__actions">
-            <RouterLink class="editorial-hero__button editorial-hero__button--primary" :to="heroContent.primaryHref">{{ heroContent.primaryText }} <span aria-hidden="true">↗</span></RouterLink>
-            <RouterLink class="editorial-hero__button editorial-hero__button--secondary" :to="heroContent.secondaryHref">{{ heroContent.secondaryText }}</RouterLink>
+
+        <div class="hr-card__content">
+          <!-- Avatars + proof line -->
+          <div class="hr-proof hr-reveal" style="--d: 0s">
+            <span class="hr-avatars" aria-hidden="true">
+              <span v-for="(a, i) in c.avatars" :key="i" class="hr-avatars__item" :data-tone="i % 5">
+                <img v-if="a" :src="a" alt="" loading="lazy" decoding="async" />
+              </span>
+            </span>
+            <span class="hr-proof__text">{{ c.proof }}</span>
           </div>
+
+          <h1 id="hr-title" class="hr-reveal" style="--d: .1s">{{ c.title }}</h1>
+          <p class="hr-reveal" style="--d: .2s">{{ c.text }}</p>
+
+          <RouterLink class="hr-btn hr-reveal" :to="c.ctaHref" style="--d: .3s">
+            {{ c.cta }}
+          </RouterLink>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </template>

@@ -77,6 +77,7 @@ export function useAppHeader() {
   const open = ref('');
   const mobile = ref(false);
   const activeTab = ref('');
+  const pastHero = ref(false); // true once the hero card has scrolled out from under the header
   const activeResource = ref(resourceLinks[0].to);
   const selectedResource = computed(() =>
     resourceLinks.find(item => item.to === activeResource.value) || resourceLinks[0]
@@ -114,18 +115,32 @@ export function useAppHeader() {
     nextTick(() => (wasMobile ? header.value?.querySelector('.vg-header__toggle') : lastTrigger)?.focus());
   }
   function onResize() { close(); }
-  watch(() => route.fullPath, close);
+
+  // Home page: the pill is transparent over the hero card and white after it.
+  function checkHero() {
+    const hero = document.querySelector('.hr-card');
+    // Not on the home page (or no hero): behave as "past hero", so the pill is white
+    if (route.path !== '/' || !hero) { pastHero.value = true; return; }
+    pastHero.value = hero.getBoundingClientRect().bottom <= 80;
+  }
+
+  watch(() => route.fullPath, () => { close(); nextTick(checkHero); });
   onMounted(() => {
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', escape);
     desktop = window.matchMedia('(min-width: 1001px)');
     desktop.addEventListener('change', onResize);
+    window.addEventListener('scroll', checkHero, { passive: true });
+    window.addEventListener('resize', checkHero);
+    nextTick(checkHero);
   });
   onBeforeUnmount(() => {
     document.removeEventListener('pointerdown', outside);
     document.removeEventListener('keydown', escape);
     desktop?.removeEventListener('change', onResize);
+    window.removeEventListener('scroll', checkHero);
+    window.removeEventListener('resize', checkHero);
   });
   return { route, header, open, mobile, tabs, selected, activeTab, expanded, close, toggle, selectTab, hoverTab, toggleMobile,
-    activeResource, selectedResource, selectResource, hoverResource };
+    activeResource, selectedResource, selectResource, hoverResource, pastHero };
 }
