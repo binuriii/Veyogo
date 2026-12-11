@@ -1,0 +1,148 @@
+/* About us: eyebrow and title, a two-tone statement and a row of counted stats. */
+
+.ab {
+  --ab-bg: #ffffff;
+  --ab-ink: var(--ink, #111);
+  --ab-muted: #a3a3a3;
+  --ab-line: #d9d9d9;
+
+  padding: clamp(9vh, 4vw, 9vh) 0;
+  background: var(--ab-bg);
+  color: var(--ab-ink);
+}
+
+.ab__inner {
+  width: min(var(--max), calc(100% - 2 * var(--section-padding-x)));
+  margin-inline: auto;
+}
+
+.ab__head {
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.ab__pill {
+  display: inline-block;
+  padding: 9px 20px;
+  border: 1px solid #e3e3e3;
+  border-radius: 100px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.ab__head h2 {
+  max-width: 620px;
+  margin: 18px 0 0;
+  font-size: clamp(36px, 4.4vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.ab__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 60px;
+}
+
+/* Statement: dark first part, grey second part */
+.ab__lead {
+  max-width: 700px;
+  margin: 0;
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1.28;
+  letter-spacing: -.035em;
+  font-weight: 500;
+  color: var(--ab-ink);
+  text-wrap: pretty;
+}
+
+.ab__lead span {
+  color: var(--ab-muted);
+}
+
+/* ---------- Stats ---------- */
+
+.ab-stats {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-stats li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 0 32px;
+  text-align: center;
+}
+
+.ab-stats li:first-child {
+  padding-left: 0;
+}
+
+.ab-stats li:last-child {
+  padding-right: 0;
+}
+
+/* short divider between stats */
+.ab-stats li + li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 40px;
+  background: var(--ab-line);
+  transform: translateY(-50%);
+}
+
+.ab-stats b {
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ab-stats span {
+  font-size: 14px;
+  letter-spacing: -.01em;
+  color: #6b6b6b;
+  white-space: nowrap;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+  .ab__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ab__inner {
+    width: calc(100% - 32px);
+  }
+
+  .ab-stats li {
+    padding: 0 18px;
+  }
+
+  .ab-stats span {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab *, .ab *::before, .ab *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
