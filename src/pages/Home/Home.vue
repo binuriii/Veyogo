@@ -14,6 +14,8 @@ import IntroStatement from './IntroStatement/IntroStatement.vue';
 import PhoneShowcase from './PhoneShowcase/PhoneShowcase.vue';
 import ProductShowcase from './ProductShowcase/ProductShowcase.vue';
 import Testimonials from './Testimonials/Testimonials.vue';
+import AboutUs from './AboutUs/AboutUs.vue';
+import LaunchBanner from './LaunchBanner/LaunchBanner.vue';
 
 </script>
 
@@ -21,9 +23,11 @@ import Testimonials from './Testimonials/Testimonials.vue';
   <HeroSection />
   <IntroStatement />
   <PhoneShowcase />
+  <AboutUs/>
   <ProductShowcase />
-  <Testimonials/>
   <WhyVeyogo/>
+  <LaunchBanner/>
+  <Testimonials/>
   <!-- <ResellHub /> -->
   <!-- <BusinessTools /> -->
   <!-- <ThemeShowcase /> -->
