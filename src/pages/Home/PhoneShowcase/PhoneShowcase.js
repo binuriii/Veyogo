@@ -1,20 +1,36 @@
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
-import showroom from '../../../assets/HomePage/PhoneShowcase/Showroom.png';
-import frontGrille from '../../../assets/HomePage/PhoneShowcase/FrontGrille.jpeg';
-import alloyWheel from '../../../assets/HomePage/PhoneShowcase/AlloyWheel.jpeg';
-import interior from '../../../assets/HomePage/PhoneShowcase/Interior.jpg';
-import sideProfile from '../../../assets/HomePage/PhoneShowcase/SideProfile.webp';
-import headlights from '../../../assets/HomePage/PhoneShowcase/Headlights.jpg';
-import dealerTeam from '../../../assets/HomePage/PhoneShowcase/DealerTeam.avif';
-import buyerMeeting from '../../../assets/HomePage/PhoneShowcase/BuyerMeeting.jpeg';
+import logo from '../../../assets/header/veyogo-logo.png';
+import heroPhoto from '../../../assets/HomePage/HeroSection/hero-showroom.webp';
+import heroVehicle from '../../../assets/HomePage/HeroSection/hero-vehicle-layer.webp';
 
-// Public images published on Veyogo's website. Each has a bundled fallback.
+const localPhotos = import.meta.glob(
+  '../../../assets/HomePage/PhoneShowcase/*.{png,jpg,jpeg,webp,avif,PNG,JPG,JPEG,WEBP,AVIF}',
+  { eager: true, query: '?url', import: 'default' }
+);
+
+function findPhoto(stem, preferredExtension) {
+  const keys = Object.keys(localPhotos);
+  const preferred = `${stem}.${preferredExtension}`.toLowerCase();
+  const key = keys.find((path) => path.split('/').pop().toLowerCase() === preferred)
+    || keys.find((path) => path.split('/').pop().replace(/\.[^.]+$/, '').toLowerCase() === stem.toLowerCase());
+  return key ? localPhotos[key] : heroPhoto;
+}
+
+const showroom = findPhoto('Showroom', 'png');
+const frontGrille = findPhoto('FrontGrille', 'jpeg');
+const alloyWheel = findPhoto('AlloyWheel', 'jpeg');
+const interior = findPhoto('Interior', 'jpg');
+const sideProfile = findPhoto('SideProfile', 'webp');
+const headlights = findPhoto('Headlights', 'jpg');
+const dealerTeam = findPhoto('DealerTeam', 'avif');
+const buyerMeeting = findPhoto('BuyerMeeting', 'jpeg');
+
 const siteImages = {
-  dealer: 'https://veyogo.com/wp-content/uploads/2025/07/freepik__a-professional-digital-scene-showing-a-confident-m__44301-1-e1753699684515.webp',
-  auction: 'https://veyogo.com/wp-content/uploads/2025/07/freepik_br_3855841e-7304-4434-9b0e-fa271c8cebb2.webp',
-  website: 'https://veyogo.com/wp-content/uploads/2025/07/freepik_br_8f9b6330-7833-4769-8a6b-d90156581ff0.webp',
-  dashboard: 'https://veyogo.com/wp-content/uploads/2025/06/ChatGPT-Image-Jun-30-2025-04_02_10-PM-1024x683.webp',
+  dealer: 'https://images.unsplash.com/photo-1794208709613-1750c1a0483e?q=80&w=3132&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+  auction: 'https://images.unsplash.com/photo-1493020258366-be3ead1b3027?q=80&w=1480&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+  website: 'https://images.unsplash.com/photo-1794208709907-d34f3540d076?q=80&w=3132&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+  dashboard: 'https://images.unsplash.com/photo-1670727229851-79aee0a1d1a9?q=80&w=1036&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
 };
 
 export function useLocalPhoto(event, fallback) {
@@ -27,8 +43,8 @@ export function useLocalPhoto(event, fallback) {
 export const showcaseContent = {
   title: 'Built for automotive businesses.',
   audiences: ['Car dealers', 'Marketplace owners', 'Spare parts sellers', 'Auto brokers'],
-  description: 'Manage your stock, connect with buyers and grow your sales.\
-Everything your automotive business needs, all in one place.',
+  description: `Manage your stock, connect with buyers and grow your sales.
+Everything your automotive business needs, all in one place.`,
   primary: { label: 'Start Free Trial', to: '/free-trial' },
   secondary: { label: 'Book a Demo', to: '/book-a-demo' },
 };
@@ -67,84 +83,76 @@ export const cardRows = [
   ],
 ];
 
-// Illustrative values only; these are not actual Veyogo customer results.
-export const dashboardViews = [
+export const mobileSite = { logo };
+
+export const heroSlides = [
   {
-    title: 'Weekly Overview', subtitle: 'Your automotive business at a glance',
-    chartLabel: 'views this week', chartValue: '1,248', chartPeriod: 'Last week',
-    points: [36, 78, 85, 62, 67, 48, 36, 77, 69, 74, 48, 44, 46, 28],
-    stats: [{ value: '24', label: 'Active listings' }, { value: '08', label: 'New inquiries' }],
-    update: { title: 'New vehicle inquiry', description: 'A buyer has asked about a listing.', icon: 'chat' },
+    name: 'Car Dealer Website',
+    title: 'Launch your own automotive website in days.',
+    description: 'Manage your stock, connect with buyers and grow your sales. All in one place.',
+    image: heroPhoto,
+    vehicle: heroVehicle,
+    tone: 'dealer',
+    variant: 'hero',
   },
   {
-    title: 'Lead Overview', subtitle: 'Stay on top of buyer conversations',
-    chartLabel: 'inquiries this week', chartValue: '36', chartPeriod: 'Last week',
-    points: [25, 45, 38, 67, 56, 81, 58, 86, 67, 74, 92],
-    stats: [{ value: '12', label: 'Open leads' }, { value: '05', label: 'Test drives' }],
-    update: { title: 'Test-drive request', description: 'A buyer is ready to visit your showroom.', icon: 'calendar' },
+    name: 'Multi-Vendor Car Dealer Website',
+    title: 'Your marketplace. Every dealer.',
+    description: 'Bring dealers and buyers together in one online marketplace.',
+    tone: 'marketplace',
+    variant: 'clean-grid',
+    image: frontGrille,
+    imageAlt: 'Premium automotive front grille',
+    features: [
+      { icon: 'layout', title: 'Dealer storefronts', description: 'A website for every seller.' },
+      { icon: 'car', title: 'Vehicle listings', description: 'Manage stock in one place.' },
+      { icon: 'chat', title: 'Buyer inquiries', description: 'Connect buyers with dealers.' },
+    ],
   },
   {
-    title: 'Stock Overview', subtitle: 'Keep your vehicle listings organized',
-    chartLabel: 'active listings', chartValue: '24', chartPeriod: 'Last week',
-    points: [48, 61, 44, 70, 60, 52, 78, 67, 83, 69, 87],
-    stats: [{ value: '18', label: 'Available' }, { value: '06', label: 'Reserved' }],
-    update: { title: 'Vehicle listing updated', description: 'Your latest stock details are ready.', icon: 'car' },
+    name: 'Spare Parts Website',
+    title: 'The right part. Every time.',
+    description: 'Showcase your parts and help buyers find the right fit.',
+    tone: 'parts',
+    variant: 'clean-feature',
+    image: headlights,
+    imageAlt: 'Automotive parts and vehicle details',
   },
 ];
 
-export const quickTools = [
-  { title: 'Inventory', description: 'Manage your stock', badge: '24 vehicles', tone: 'green' },
-  { title: 'Buyer leads', description: 'Connect with buyers', badge: '8 inquiries', tone: 'indigo' },
-  { title: 'Quotations', description: 'Create an offer', badge: '3 quotes', tone: 'violet' },
-  { title: 'Test drives', description: 'Plan a visit', badge: '5 bookings', tone: 'orange' },
-];
-
-export const weekdays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-
-// Smooth cubic interpolation for the live SVG chart.
-export function makeChartPath(points) {
-  const coords = points.map((value, index) => [
-    12 + index * (276 / (points.length - 1)),
-    126 - value * 1.12,
-  ]);
-  return coords.reduce((path, [x, y], index) => {
-    if (index === 0) return `M ${x} ${y}`;
-    const [px, py] = coords[index - 1];
-    const mid = (px + x) / 2;
-    return `${path} C ${mid} ${py}, ${mid} ${y}, ${x} ${y}`;
-  }, '');
-}
+export const heroInterval = 7000;
 
 export function usePhoneShowcase() {
   const section = ref(null);
-  const activeIndex = ref(0);
-  const toolIndex = ref(0);
-  const visibleTools = computed(() => quickTools.map((_, i) => quickTools[(toolIndex.value + i) % quickTools.length]));
-  function moveTools(direction) {
-    toolIndex.value = (toolIndex.value + direction + quickTools.length) % quickTools.length;
-  }
+  const phoneViewport = ref(null);
   const inView = ref(false);
   const paused = ref(false);
   const reduced = ref(false);
-  const dashboard = computed(() => dashboardViews[activeIndex.value]);
-  const chartPath = computed(() => makeChartPath(dashboard.value.points));
-  const chartDot = computed(() => {
-    const points = dashboard.value.points;
-    const index = Math.floor(points.length / 3);
-    return { x: 12 + index * (276 / (points.length - 1)), y: 126 - points[index] * 1.12 };
-  });
-  const areaPath = computed(() => `${chartPath.value} L 288 132 L 12 132 Z`);
-  const playing = computed(() => inView.value && !paused.value && !reduced.value);
+  const pageVisible = ref(true);
+  const activeIndex = ref(0);
+  const playing = computed(() => inView.value && !paused.value && !reduced.value && pageVisible.value);
   let observer;
-  let timer;
   let motion;
+  let timer;
 
-  function nextView() {
-    activeIndex.value = (activeIndex.value + 1) % dashboardViews.length;
+  function stopTimer() {
+    if (timer !== undefined) window.clearTimeout(timer);
+    timer = undefined;
   }
 
-  function selectView(index) {
+  function scheduleSlide() {
+    stopTimer();
+    if (!playing.value) return;
+    timer = window.setTimeout(() => {
+      activeIndex.value = (activeIndex.value + 1) % heroSlides.length;
+      scheduleSlide();
+    }, heroInterval);
+  }
+
+  function selectSlide(index) {
+    if (index < 0 || index >= heroSlides.length) return;
     activeIndex.value = index;
+    scheduleSlide();
   }
 
   function togglePause() {
@@ -155,30 +163,35 @@ export function usePhoneShowcase() {
     reduced.value = event.matches;
   }
 
+  function handleVisibility() {
+    pageVisible.value = !document.hidden;
+  }
+
+  watch(playing, scheduleSlide);
+
   onMounted(() => {
     motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     reduced.value = motion.matches;
     motion.addEventListener?.('change', handleMotionChange);
+    handleVisibility();
+    document.addEventListener('visibilitychange', handleVisibility);
 
-    if ('IntersectionObserver' in window && section.value) {
+    if ('IntersectionObserver' in window && phoneViewport.value) {
       observer = new IntersectionObserver(([entry]) => {
-        inView.value = entry.isIntersecting;
-      }, { threshold: 0.08 });
-      observer.observe(section.value);
+        inView.value = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+      }, { threshold: [0, 0.15] });
+      observer.observe(phoneViewport.value);
     } else {
       inView.value = true;
     }
-
-    timer = window.setInterval(() => {
-      if (playing.value && !document.hidden) nextView();
-    }, 6000);
   });
 
   onBeforeUnmount(() => {
+    stopTimer();
     observer?.disconnect();
-    window.clearInterval(timer);
     motion?.removeEventListener?.('change', handleMotionChange);
+    document.removeEventListener('visibilitychange', handleVisibility);
   });
 
-  return { section, activeIndex, dashboard, chartPath, chartDot, areaPath, visibleTools, moveTools, playing, paused, reduced, nextView, selectView, togglePause };
+  return { section, phoneViewport, activeIndex, playing, paused, reduced, selectSlide, togglePause };
 }
