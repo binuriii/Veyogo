@@ -31,5 +31,5 @@ import Testimonials from './Testimonials/Testimonials.vue';
   <!-- <ComparisonSection /> -->
   <!-- <Customers /> -->
   <FAQ />
-  <CTA />
+  <!-- <CTA /> -->
 </template>
