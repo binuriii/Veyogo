@@ -7,11 +7,11 @@ import './AppHeader.css';
 
 const { route, header, open, mobile, tabs, selected, activeTab, expanded,
   close, toggle, selectTab, hoverTab, toggleMobile,
-  activeResource, selectedResource, selectResource, hoverResource } = useAppHeader();
+  activeResource, selectedResource, selectResource, hoverResource, pastHero } = useAppHeader();
 </script>
 
 <template>
-  <header ref="header" class="site-header vg-header" :class="{ 'site-header--editorial': route.path === '/', 'is-expanded': expanded }">
+  <header ref="header" class="site-header vg-header" :class="{ 'site-header--editorial': route.path === '/', 'is-expanded': expanded, 'is-past-hero': pastHero }">
     <Transition name="vg-veil">
       <div v-if="expanded" class="vg-header__veil" aria-hidden="true" @click="close"></div>
     </Transition>
@@ -32,7 +32,7 @@ const { route, header, open, mobile, tabs, selected, activeTab, expanded,
 
       <div class="vg-header__actions">
         <RouterLink to="/login" class="vg-header__login" @click="close">Login</RouterLink>
-        <RouterLink to="/free-trial" class="vg-header__cta" @click="close">Start Free Trial <Icon name="up" :size="16" /></RouterLink>
+        <RouterLink to="/free-trial" class="vg-header__cta" @click="close"> Start Free Trial</RouterLink>
       </div>
       <button type="button" class="vg-header__toggle" :aria-expanded="mobile" aria-controls="vg-mobile-nav" :aria-label="mobile ? 'Close navigation' : 'Open navigation'" @click="toggleMobile">
         <Icon :name="mobile ? 'close' : 'menu'" :size="25" />
@@ -137,7 +137,7 @@ const { route, header, open, mobile, tabs, selected, activeTab, expanded,
 
         <div v-if="mobile" class="vg-header__mobile-actions">
           <RouterLink to="/login" class="vg-header__login" @click="close">Login</RouterLink>
-          <RouterLink to="/free-trial" class="vg-header__cta" @click="close">Start Free Trial <Icon name="up" :size="16" /></RouterLink>
+          <RouterLink to="/free-trial" class="vg-header__cta" @click="close">Start Free Trial</RouterLink>
         </div>
       </div>
     </Transition>

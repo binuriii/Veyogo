@@ -333,3 +333,117 @@
   .vg-resources__editorial { display: none; }
   .vg-mega--resources .vg-resources__photo { min-height: 220px; max-height: none; }
 }
+
+
+/* =============================================
+   HOME PAGE — header floats inside the hero card
+   Smaller pill, transparent strip around it.
+============================================= */
+.site-header.vg-header.site-header--editorial {
+  --vg-header-width: min(calc(100% - 140px), 1120px); /* narrower pill */
+  --vg-header-height: 62px;                           /* smaller header strip */
+  --vg-header-offset: 36px;                           /* gap from page top to the strip */
+
+  margin-top: var(--vg-header-offset);
+  margin-bottom: calc(-1 * (var(--vg-header-height) + var(--vg-header-offset)));
+  background: transparent; /* the strip around the pill is transparent */
+}
+
+.site-header--editorial .vg-header__bar {
+  height: 52px;
+  padding: 0 clamp(14px, 1.6vw, 24px);
+  background: #ffffff;
+  border-color: #ffffff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.site-header--editorial .vg-header__brand img {
+  width: clamp(104px, 9vw, 140px);
+  max-height: 30px;
+}
+
+.site-header--editorial .vg-header__nav-link {
+  min-height: 36px;
+  padding: 6px clamp(7px, .8vw, 13px);
+  font-size: clamp(12.5px, .88vw, 14px);
+}
+
+.site-header--editorial .vg-header__login,
+.site-header--editorial .vg-header__cta {
+  min-height: 38px;
+  padding: 6px clamp(12px, 1.1vw, 18px);
+  font-size: clamp(12.5px, .88vw, 14px);
+}
+
+@media (max-width: 1000px) {
+  .site-header.vg-header.site-header--editorial {
+    --vg-header-width: calc(100% - 48px);
+    --vg-header-height: 56px;
+    --vg-header-offset: 30px;
+  }
+  .site-header--editorial .vg-header__bar { height: 48px; }
+}
+
+
+/* =============================================
+   HOME PAGE — transparent glass pill over the hero.
+   Turns solid white after the hero (is-past-hero)
+   or while a menu is open (is-expanded).
+   Keep this block LAST in the file.
+============================================= */
+.site-header--editorial .vg-header__bar {
+  transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.site-header--editorial:not(.is-past-hero):not(.is-expanded) .vg-header__bar {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, .28);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Light text and logo on the dark photo */
+.site-header--editorial:not(.is-past-hero):not(.is-expanded) .vg-header__brand img {
+  filter: brightness(0) invert(1);
+  transition: filter .3s ease;
+}
+
+.site-header--editorial:not(.is-past-hero):not(.is-expanded) .vg-header__nav-link {
+  color: #ffffff;
+}
+
+.site-header--editorial:not(.is-past-hero):not(.is-expanded) .vg-header__nav-link:hover,
+.site-header--editorial:not(.is-past-hero):not(.is-expanded) .vg-header__nav-link.is-active {
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+}
+
+.site-header--editorial:not(.is-past-hero):not(.is-expanded) .vg-header__login {
+  background: transparent;
+  border-color: rgba(255, 255, 255, .35);
+  box-shadow: none;
+  color: #fff;
+}
+
+.site-header--editorial:not(.is-past-hero):not(.is-expanded) .vg-header__login:hover {
+  background: rgba(255, 255, 255, .16);
+}
+
+.site-header--editorial:not(.is-past-hero):not(.is-expanded) .vg-header__cta {
+  background: #fff;
+  color: var(--vg-header-primary);
+}
+
+.site-header--editorial:not(.is-past-hero):not(.is-expanded) .vg-header__toggle {
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+}
+
+/* Smooth colour change on the buttons and links */
+.site-header--editorial .vg-header__login,
+.site-header--editorial .vg-header__cta,
+.site-header--editorial .vg-header__toggle {
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
