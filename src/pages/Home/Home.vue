@@ -36,5 +36,5 @@ import LaunchBanner from './LaunchBanner/LaunchBanner.vue';
   <!-- <ComparisonSection /> -->
   <!-- <Customers /> -->
   <FAQ />
-  <CTA />
+  <!-- <CTA /> -->
 </template>
