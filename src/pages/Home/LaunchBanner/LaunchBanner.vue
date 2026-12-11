@@ -1,81 +1,153 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { launchContent as c } from './LaunchBanner.js';
 import './LaunchBanner.css';
 
 const b = c.banner;
-
-const root = ref(null);
-const armed = ref(false); // hidden start-state only applies once JS is running
-const seen = ref(false);  // plays the animation
-let io;
-
-onMounted(async () => {
-  if (!('IntersectionObserver' in window)) return; // no animation, content stays visible
-
-  armed.value = true;
-  await nextTick(); // make sure the hidden state is rendered first
-
-  io = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        seen.value = true;
-        io.disconnect();
-      }
-    },
-    { threshold: 0, rootMargin: '0px 0px -10% 0px' }
-  );
-  io.observe(root.value);
-});
-
-onBeforeUnmount(() => io && io.disconnect());
 </script>
 
 <template>
-  <section
-    ref="root"
-    class="lb"
-    :class="{ 'is-armed': armed, 'is-in': seen }"
-    aria-labelledby="lb-title"
-  >
-    <div class="lb__inner">
-      <header class="lb__head">
-        <span class="lb__pill" data-reveal style="--d:0s">{{ c.tag }}</span>
-        <h2 id="lb-title" data-reveal style="--d:.1s">{{ c.title }}</h2>
-      </header>
+    <section class="lb" aria-labelledby="lb-title">
 
-      <div class="lb-frame">
-        <div class="lb-banner">
-          <figure class="lb-banner__photo" data-reveal style="--d:.2s">
-            <img v-if="b.image" :src="b.image" :alt="b.imageAlt" loading="lazy" decoding="async" />
-          </figure>
+        <div class="lb__inner">
 
-          <div class="lb-banner__copy">
-            <h3>
-              <span class="lb-line" data-reveal style="--d:.3s">
-                <span>{{ b.lines[0] }}</span>
-                <small>{{ b.noteTop }}</small>
-              </span>
-              <span class="lb-line" data-reveal style="--d:.4s">
-                <span>{{ b.lines[1] }}</span>
-              </span>
-              <span class="lb-line is-last" data-reveal style="--d:.5s">
-                <small>{{ b.noteBottom }}</small>
-                <span>{{ b.lines[2] }}</span>
-              </span>
-            </h3>
-          </div>
+            <!-- Section heading -->
 
-          <div class="lb-banner__badge" data-reveal style="--d:.6s">
-            <strong>{{ b.badge.big }}</strong>
-            <small>{{ b.badge.small }}</small>
-          </div>
+            <header class="lb__head">
 
-          <RouterLink class="lb-banner__btn" :to="b.ctaHref" data-reveal style="--d:.7s">
-            {{ b.cta }}
-          </RouterLink>
+                <span class="lb__pill">
+                    {{ c.tag }}
+                </span>
+
+                <h2 id="lb-title">
+                    {{ c.title }}
+                </h2>
+
+            </header>
+
+            <!-- Main layout -->
+
+            <div class="lb-banner">
+
+                <!-- Left portrait image -->
+
+                <figure class="lb-banner__photo">
+
+                    <img
+                        v-if="b.image"
+                        :src="b.image"
+                        :alt="b.imageAlt"
+                        loading="lazy"
+                        decoding="async"
+                    />
+
+                    <!-- Decorative corner lines -->
+
+                    <span class="lb-corner lb-corner--tl"></span>
+                    <span class="lb-corner lb-corner--tr"></span>
+                    <span class="lb-corner lb-corner--bl"></span>
+                    <span class="lb-corner lb-corner--br"></span>
+
+                </figure>
+
+                <!-- Right side -->
+
+                <div class="lb-banner__right">
+
+                    <!-- Introductory paragraph -->
+
+                    <div class="lb-banner__copy">
+
+                        <p>{{ b.description }}</p>
+
+                    </div>
+
+                    <!-- Two bottom cards -->
+
+                    <div class="lb-banner__cards">
+
+                        <!-- Information card -->
+
+                        <article class="lb-insight">
+
+                            <div class="lb-insight__header">
+
+                                <span>
+                                    {{ b.insight.label }}
+                                </span>
+
+
+                            </div>
+
+                            <!-- Information content -->
+
+                            <div class="lb-insight__body">
+
+                                <div class="lb-insight__value">
+
+                                    {{ b.insight.value }}
+
+                                    <span>
+                                        {{ b.insight.highlight }}
+                                    </span>
+
+                                </div>
+
+                                <p>
+                                    {{ b.insight.description }}
+                                </p>
+
+                            </div>
+
+                            <!-- CTA button -->
+
+                            <RouterLink
+                                class="lb-banner__btn"
+                                :to="b.insight.ctaHref"
+                            >
+                                {{ b.insight.cta }}
+                            </RouterLink>
+
+                        </article>
+
+                        <!-- Feature image card -->
+
+                        <article class="lb-feature">
+
+                            <div class="lb-feature__image">
+
+                                <img
+                                    v-if="b.feature.image"
+                                    :src="b.feature.image"
+                                    :alt="b.feature.imageAlt"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+
+                                <div class="lb-feature__overlay"></div>
+
+                                <div class="lb-feature__content">
+
+                                    <h3>
+                                        {{ b.feature.title }}
+                                    </h3>
+
+                                    <p>
+                                        {{ b.feature.description }}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
-      </div>
-    </div>
-  </section>
+
+    </section>
 </template>
