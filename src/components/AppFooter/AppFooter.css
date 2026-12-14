@@ -1,9 +1,11 @@
 /* =========================================
    VEYOGO FOOTER — white, rounded, 3D card
+   Full width on every screen (laptop and monitor): no side margin.
 ========================================= */
 
 .vg-footer-wrap {
   width: 100%;
+  margin: 0;
   padding: 0;
   box-sizing: border-box;
   background: #ffffff;
@@ -15,17 +17,22 @@
   --vf-muted: #6b6b6b;
   --vf-line: #e9e9e9;
   --vf-radius: clamp(24px, 3vw, 44px);
-  --vf-gutter: clamp(24px, 3vw, 52px);
+
+  /* Inner content inset. Small on laptops, larger on monitors (see media query below) */
+  --vf-gutter: clamp(16px, 2vw, 28px);
 
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  box-sizing: border-box;
+
+  /* Full width on laptops: no side margin, no max-width, no side border */
   width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 0;
   border: 1px solid var(--vf-line);
-  border-bottom: 0;
+  border-width: 1px 0 0 0;
   border-radius: var(--vf-radius) var(--vf-radius) 0 0;
   color: var(--vf-text);
 
