@@ -16,7 +16,6 @@ const { root, cards, count, faces, shift, animate, digits, onSlideEnd } = useTes
 
         <div class="ts-trust">
           <div class="ts-trust__faces" :aria-label="c.trust.label">
-            <!-- Avatars slide left one by one -->
             <div class="ts-trust__window" :style="{ '--vis': c.trust.visible }">
               <ul
                 class="ts-trust__strip"
@@ -31,7 +30,6 @@ const { root, cards, count, faces, shift, animate, digits, onSlideEnd } = useTes
               </ul>
             </div>
 
-            <!-- "+" stays still, the digits roll up and down -->
             <b class="ts-count">
               <span class="ts-count__plus">+</span>
               <span v-for="(d, i) in digits" :key="digits.length - i" class="ts-count__reel">
@@ -52,7 +50,6 @@ const { root, cards, count, faces, shift, animate, digits, onSlideEnd } = useTes
       </header>
     </div>
 
-    <!-- Full-bleed carousel: cards run past both screen edges, pauses on hover -->
     <div class="ts-rail">
       <ul class="ts-rail__track">
         <li
