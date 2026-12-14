@@ -67,22 +67,14 @@
   width: var(--vf-wordmark-width);
   line-height: 0;
   color: var(--vf-white);
-  margin: 0 auto;
+  margin: clamp(40px, 5vw, 85px) auto 0;
 }
 
 .vg-footer__wordmark svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: clamp(120px, 17vw, 260px);
   overflow: visible;
-}
-
-.vg-footer__wordmark text {
-  font-family: inherit;
-  font-size: 284px;
-  font-weight: 600;
-  letter-spacing: -7px;
-  fill: currentColor;
 }
 
 .vg-silk-footer .footer-grid {
@@ -90,7 +82,7 @@
   grid-template-columns: minmax(0, 1.65fr) repeat(4, minmax(0, 1fr));
   align-items: start;
   gap: clamp(20px, 2.6vw, 50px);
-  margin-top: clamp(45px, 5vw, 85px);
+  margin-top: 0;
 }
 
 .vg-silk-footer .footer-grid > div {
@@ -230,6 +222,7 @@
   .footer.vg-silk-footer {
     --vf-wordmark-width: 94%;
   }
+
   .vg-silk-footer .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 18px;
@@ -241,7 +234,6 @@
     flex-direction: column;
     margin-top: 32px;
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {

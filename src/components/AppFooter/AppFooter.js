@@ -1,25 +1,105 @@
-import { products, solutions, resources, productPath } from '../../data/content.js';
 import logo from '../../assets/header/veyogo-logo.png';
 
-// Existing exports remain available for compatibility with the project.
-export { products, solutions, resources, productPath, logo };
+export { logo };
 
-export const footerContact = {
-  phone: '+94 11 200 0568',
-  phoneHref: 'tel:+94112000568',
-  email: '', // Add the confirmed Veyogo email address here.
+/* =========================================
+   FOOTER PRODUCTS
+========================================= */
+
+export const products = [
+    {
+        id: 'car',
+        name: 'Car Dealer Website',
+        slug: '/car-dealer-website'
+    },
+    {
+        id: 'market',
+        name: 'Multi-Vendor Car Dealer Website',
+        slug: '/multi-vendor-car-dealer-website'
+    },
+    {
+        id: 'parts',
+        name: 'Spare Parts Website',
+        slug: '/spare-parts-website'
+    }
+];
+
+/* =========================================
+   FOOTER SOLUTIONS
+========================================= */
+
+export const solutions = {
+    car: [
+        {
+            name: 'Car Dealerships',
+            slug: 'car-dealership-website'
+        },
+        {
+            name: 'Used Car Dealers',
+            slug: 'used-car-dealer-website'
+        },
+        {
+            name: 'Auto Brokers',
+            slug: 'auto-broker-website'
+        },
+        {
+            name: 'Vehicle Importers & Exporters',
+            slug: 'vehicle-importer-exporter-website'
+        }
+    ]
 };
 
-// Add only confirmed official profile URLs. Empty = no social buttons.
-// Example shape: { label: 'Facebook', shortLabel: 'f', url: '...' }
+/* =========================================
+   FOOTER RESOURCES
+========================================= */
+
+export const resources = [
+    [
+        'Blog',
+        '/blog'
+    ],
+    [
+        'Guides',
+        '/guides'
+    ],
+    [
+        'Help centre',
+        '/help'
+    ],
+    [
+        'FAQs',
+        '/faqs'
+    ],
+    [
+        'Compare',
+        '/compare'
+    ]
+];
+
+/* =========================================
+   PRODUCT PATH
+========================================= */
+
+export const productPath = (product, slug = '') =>
+    product.slug + (slug ? '/' + slug : '');
+
+/* =========================================
+   CONTACT DETAILS
+========================================= */
+
+export const footerContact = {
+    phone: '+94 11 200 0568',
+    phoneHref: 'tel:+94112000568',
+    email: ''
+};
+
+/* =========================================
+   SOCIAL LINKS
+========================================= */
+
 export const socialLinks = [];
 
 
-/* =========================================================
-   Shader-style travelling colour field — no dependencies needed.
-   Broad, diagonal ribbons of teal and black are evaluated per pixel.
-   The entire colour field moves rather than a bottom-only wave.
-========================================================= */
 export function createFooterWave(canvas) {
   if (!canvas) return null;
   const context = canvas.getContext('2d', { alpha: false });
@@ -53,7 +133,6 @@ export function createFooterWave(canvas) {
     const amp = parseFloat(styles.getPropertyValue('--vf-wave-amplitude'));
     if (Number.isFinite(soft)) softness = Math.min(1.4, Math.max(0.08, soft));
     if (Number.isFinite(amp)) amplitude = Math.min(0.65, Math.max(0, amp));
-    // Normalize CSS colour formats with a separate one-pixel canvas.
     const probe = document.createElement('canvas');
     probe.width = probe.height = 1;
     const sample = probe.getContext('2d');
@@ -74,8 +153,6 @@ export function createFooterWave(canvas) {
     if (!pixels) return;
     const phase = TAU * (elapsed % period) / period;
     const data = pixels.data;
-    // A travelling diagonal ribbon, with a broad, soft crest and deep
-    // black troughs. The periodic phase makes the loop seamless.
     for (let y = 0; y < height; y++) {
       const v = y / Math.max(1, height - 1);
       const verticalLight = 0.62 + 0.38 * smoothstep(v);
