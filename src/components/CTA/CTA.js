@@ -1,5 +1,5 @@
 
-import vehicle from '../../assets/Footer/FooterVehicle1.png';
+import vehicle from '../../assets/Footer/FooterVehicle2.png';
 
 export const bannerImage = vehicle;
 
