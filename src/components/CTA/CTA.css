@@ -1,19 +1,17 @@
-
 /* =========================================
    VEYOGO — PREMIUM PRE-FOOTER BANNER
 ========================================= */
 
 .vg-vehicle-cta {
-  --vg-cta-gutter: clamp(18px, 2.7vw, 52px);
-  --vg-cta-radius: clamp(20px, 2vw, 32px);
+  /* Same spacing system as the hero */
+  --vg-cta-gap: 50px;
+  --vg-cta-padding-x: 25px;
+  --vg-cta-radius: 40px;
 
   width: 100%;
   margin: 0;
 
-  padding:
-    clamp(24px, 4vw, 64px)
-    var(--vg-cta-gutter)
-    clamp(64px, 9vw, 150px);
+  padding: var(--vg-cta-gap) var(--vg-cta-padding-x);
 
   background: var(--white, #ffffff);
   box-sizing: border-box;
@@ -31,7 +29,7 @@
   align-items: flex-end;
 
   min-height: clamp(460px, 47vw, 760px);
-  max-width: 1920px;
+  max-width: none;
 
   margin-inline: auto;
   overflow: hidden;
@@ -40,6 +38,9 @@
 
   background: #000000;
   color: #ffffff;
+
+  /* Keeps rounded corners in Safari */
+  clip-path: inset(0 round var(--vg-cta-radius));
 }
 
 /* =========================================
@@ -202,6 +203,15 @@
 /* =========================================
    TABLET & MOBILE
 ========================================= */
+
+/* Same breakpoint and values as the hero */
+@media (max-width: 760px) {
+
+  .vg-vehicle-cta {
+    --vg-cta-radius: 26px;
+    --vg-cta-padding-x: 8px;
+  }
+}
 
 @media (max-width: 700px) {
 
