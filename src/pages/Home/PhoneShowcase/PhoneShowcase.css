@@ -91,14 +91,14 @@
   text-align: center;
   padding: 10px;
 }
-.phone-showcase .tone-orange { --ps-tone: #ff4b00; --ps-pastel: #ffead8; }
-.phone-showcase .tone-indigo { --ps-tone: #1934ff; --ps-pastel: #dcdcf8; }
-.phone-showcase .tone-cyan { --ps-tone: #0786ac; --ps-pastel: #d9f1f7; }
-.phone-showcase .tone-green { --ps-tone: #28bd10; --ps-pastel: #d5f2ce; }
-.phone-showcase .tone-pink { --ps-tone: #ff0094; --ps-pastel: #fbdcf0; }
-.phone-showcase .tone-red { --ps-tone: #ff1010; --ps-pastel: #ffe1e1; }
-.phone-showcase .tone-violet { --ps-tone: #a100ff; --ps-pastel: #eddbfa; }
-.phone-showcase .tone-blue { --ps-tone: #0866ff; --ps-pastel: #dceaff; }
+.phone-showcase .tone-orange { --ps-tone: #000000; --ps-pastel: #ffead8; }
+.phone-showcase .tone-indigo { --ps-tone: #444343; --ps-pastel: #dcdcf8; }
+.phone-showcase .tone-cyan { --ps-tone: #000000; --ps-pastel: #d9f1f7; }
+.phone-showcase .tone-green { --ps-tone: #444343; --ps-pastel: #d5f2ce; }
+.phone-showcase .tone-pink { --ps-tone: #000000; --ps-pastel: #fbdcf0; }
+.phone-showcase .tone-red { --ps-tone: #444343; --ps-pastel: #ffe1e1; }
+.phone-showcase .tone-violet { --ps-tone: #000000; --ps-pastel: #eddbfa; }
+.phone-showcase .tone-blue { --ps-tone: #444343; --ps-pastel: #dceaff; }
 .phone-showcase__tile-icon {
   display: grid;
   place-items: center;
