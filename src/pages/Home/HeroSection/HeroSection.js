@@ -23,7 +23,7 @@ const pick = name => {
 // Copy comes from the Veyogo sitemap and page content document.
 // Proof line uses counted facts: 3 products, 21 business types.
 export const heroContent = {
-    image: pick('heroImage'),
+    image: pick('heroImage1'),
     imageAlt: 'A branded automotive website built with Veyogo',
     avatars: [1, 2, 3, 4, 5].map(n => pick(`heroAvatar${n}`)),
     proof: '3 products, 21 business types',

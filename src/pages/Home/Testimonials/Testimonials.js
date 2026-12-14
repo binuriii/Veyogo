@@ -6,7 +6,6 @@ import {
     nextTick
 } from 'vue';
 
-// Load local images
 const images = import.meta.glob(
     '/src/assets/HomePage/Testimonials/*.{jpg,jpeg,png,webp,avif,svg,JPG,JPEG,PNG,WEBP,AVIF,SVG}',
     {
@@ -16,7 +15,6 @@ const images = import.meta.glob(
     }
 );
 
-// Find images regardless of filename capitalization
 const pick = (name) => {
     const key = Object.keys(images).find((path) => {
         const fileName = path
@@ -37,10 +35,9 @@ const pick = (name) => {
 
 console.log('[Testimonials] Loaded images:', images);
 
-// Testimonials content
 export const testimonialsContent = {
     tag: 'Our customers',
-    
+
     title: 'What businesses are achieving with Veyogo',
 
     trust: {
@@ -134,19 +131,16 @@ export function useTestimonials() {
 
     const n = t.avatars.length;
 
-    // Seamless card scrolling
     const cards = [
         ...testimonialsContent.cards,
         ...testimonialsContent.cards
     ];
 
-    // Repeated avatars for seamless animation
     const faces = [
         ...t.avatars,
         ...t.avatars.slice(0, t.visible)
     ];
 
-    // Animated count
     const sequence = [
         ...t.counts,
         ...t.counts.slice(1, -1).reverse()
