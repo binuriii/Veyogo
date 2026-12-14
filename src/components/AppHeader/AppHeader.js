@@ -14,8 +14,8 @@ import { useRoute } from 'vue-router';
 ========================================= */
 
 import heroPhoto from '../../assets/HomePage/HeroSection/hero-showroom.webp';
-import carDealerImage from '../../assets/header/CarDealer.avif';
-import multiVendorImage from '../../assets/header/MultiVendor.avif';
+import carDealerImage from '../../assets/HomePage/WhyVeyogo/whyImage2.png';
+import multiVendorImage from '../../assets/HomePage/WhyVeyogo/whyImage1.jpg';
 import sparePartsImage from '../../assets/header/SpareParts.avif';
 import resourcesImage from '../../assets/header/FrontGrille.avif';
 
@@ -63,7 +63,6 @@ export const productPhotos = {
 
 /* =========================================
    PRODUCT NAVIGATION
-   No external content or catalog imports
 ========================================= */
 
 export const productTabs = [
@@ -201,6 +200,7 @@ export const resourceLinks = [
 export const resourcePromo = {
     tag: 'Resources',
     title: 'Guides and answers for automotive sellers',
+    description: 'Everything you need to launch, grow and manage your automotive business online.',
     to: '/resources',
     image: resourcesImage
 };
@@ -218,10 +218,12 @@ export function useAppHeader() {
     const route = useRoute();
 
     const header = ref(null);
+    const dropdown = ref(null);
     const open = ref('');
     const mobile = ref(false);
     const activeTab = ref('');
     const pastHero = ref(false);
+    const curtainH = ref(0);
 
     const activeResource = ref(resourceLinks[0].to);
 
@@ -247,10 +249,35 @@ export function useAppHeader() {
 
     let desktop;
     let lastTrigger;
+    let hoverTimer;
+    let sizeObserver;
+
+    /* Curtain height = bottom of the open panel */
+
+    function measureCurtain() {
+        const el = dropdown.value;
+
+        if (!el || mobile.value) return;
+
+        curtainH.value = Math.round(
+            el.getBoundingClientRect().bottom + 28
+        );
+    }
+
+    watch(dropdown, (el) => {
+        sizeObserver?.disconnect();
+        sizeObserver = undefined;
+
+        if (el && typeof ResizeObserver !== 'undefined') {
+            sizeObserver = new ResizeObserver(measureCurtain);
+            sizeObserver.observe(el);
+        }
+    });
 
     /* Close dropdown */
 
     function closeMenu() {
+        clearTimeout(hoverTimer);
         open.value = '';
         activeTab.value = '';
     }
@@ -260,17 +287,10 @@ export function useAppHeader() {
         mobile.value = false;
     }
 
-    /* Toggle dropdown */
+    /* Open / toggle dropdown */
 
-    function toggle(key, event) {
-
-        if (open.value === key) {
-            closeMenu();
-            return;
-        }
-
+    function openMenu(key, event) {
         lastTrigger = event?.currentTarget;
-
         open.value = key;
 
         if (key === 'resources') {
@@ -278,6 +298,36 @@ export function useAppHeader() {
         }
 
         activeTab.value = menus[key]?.[0]?.id || '';
+
+        nextTick(measureCurtain);
+    }
+
+    function toggle(key, event) {
+        if (open.value === key) {
+            if (event?.pointerType === 'mouse') return;
+            closeMenu();
+            return;
+        }
+
+        openMenu(key, event);
+    }
+
+    /* Hover open / close (mouse only) */
+
+    function hoverOpen(key, event) {
+        if (event.pointerType !== 'mouse' || mobile.value) return;
+        clearTimeout(hoverTimer);
+        if (open.value !== key) openMenu(key, event);
+    }
+
+    function holdOpen() {
+        clearTimeout(hoverTimer);
+    }
+
+    function hoverClose(event) {
+        if (event.pointerType !== 'mouse' || mobile.value) return;
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(closeMenu, 180);
     }
 
     /* Resource tabs */
@@ -365,11 +415,14 @@ export function useAppHeader() {
 
         if (route.path !== '/' || !hero) {
             pastHero.value = true;
-            return;
+        } else {
+            pastHero.value =
+                hero.getBoundingClientRect().bottom <= 80;
         }
 
-        pastHero.value =
-            hero.getBoundingClientRect().bottom <= 80;
+        if (open.value && !mobile.value) {
+            measureCurtain();
+        }
     }
 
     /* Route changes */
@@ -423,6 +476,9 @@ export function useAppHeader() {
 
     onBeforeUnmount(() => {
 
+        clearTimeout(hoverTimer);
+        sizeObserver?.disconnect();
+
         document.removeEventListener(
             'pointerdown',
             outside
@@ -452,12 +508,14 @@ export function useAppHeader() {
     return {
         route,
         header,
+        dropdown,
         open,
         mobile,
         tabs,
         selected,
         activeTab,
         expanded,
+        curtainH,
         close,
         toggle,
         selectTab,
@@ -467,6 +525,10 @@ export function useAppHeader() {
         selectedResource,
         selectResource,
         hoverResource,
-        pastHero
+        pastHero,
+        hoverOpen,
+        holdOpen,
+        hoverClose,
+        measureCurtain
     };
 }
