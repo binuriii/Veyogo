@@ -1,15 +1,13 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 
-// Loads whatever images exist in src/assets/HomePage/ProductShowcase.
-// A missing image is skipped, so the build never breaks.
-// Expected names: marketImage, partsImage, insightsImage (jpg, jpeg, png or webp).
-const images = import.meta.glob('../../../assets/HomePage/ProductShowcase/*.{jpg,jpeg,png,webp}', {
-    eager: true,
-    import: 'default'
-});
-const pick = name => Object.entries(images).find(([path]) => path.includes(`/${name}.`))?.[1] ?? '';
+const images = import.meta.glob(
+    '../../../assets/HomePage/ProductShowcase/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
+    { eager: true, query: '?url', import: 'default' }
+);
+const pick = name => Object.entries(images).find(([path]) =>
+    path.split('/').pop().replace(/\.[^.]+$/, '').toLowerCase() === name.toLowerCase()
+)?.[1] ?? '';
 
-// All copy comes from the Veyogo sitemap and page content document.
 export const showcaseContent = {
     tag: 'One website, three products',
     title: 'Pick the product that fits your business.',
@@ -22,14 +20,9 @@ export const showcaseContent = {
         panelText: 'Inquiries, quotations and test drives stay linked to the customer.',
         stages: ['Inquiry', 'Lead', 'Quotation', 'Test drive', 'Follow-up'],
         chips: [
-            'Own domain and hosting',
-            'Quotation builder',
-            'Test-drive booking',
-            'Live customer chat',
-            '3CX phone integration',
-            'Live notifications',
-            'Smart FAQs and vehicle PDFs',
-            'Multi-country and currency',
+            'Own domain and hosting', 'Quotation builder', 'Test-drive booking',
+            'Live customer chat', '3CX phone integration', 'Live notifications',
+            'Smart FAQs and vehicle PDFs', 'Multi-country and currency',
             'Staff roles and permissions'
         ]
     },
@@ -47,7 +40,6 @@ export const showcaseContent = {
             { name: 'Dealer website', meta: 'Go live' }
         ],
         image: pick('marketImage'),
-        // Optional: path to a looping .mp4/.webm to play behind this card instead of the image.
         video: ''
     },
     parts: {
@@ -72,6 +64,7 @@ export const showcaseContent = {
             { tag: 'Loyalty', name: 'Reward buyers', text: 'Points on every order', tone: 'blue' }
         ]
     },
+    // Retained for compatibility with the original data export.
     insights: {
         title: 'Vehicle analytics',
         href: '/car-dealer-website/vehicle-analytics/',
@@ -92,7 +85,6 @@ export const showcaseContent = {
         title: 'Live notifications',
         href: '/car-dealer-website/lead-notifications/',
         text: 'Get an alert the moment a buyer sends an inquiry or replies.',
-        // Background cards: rows 1 and 3 slide left, rows 2 and 4 slide right.
         rows: [
             [
                 { title: 'Customer replied', text: 'Open the conversation thread', tone: 'violet' },
@@ -123,41 +115,132 @@ export const showcaseContent = {
     }
 };
 
+const STEP_MS = 1500;
+
 export function useShowcase() {
     const root = ref(null);
-    const tick = ref(0);
+    const dealerPanel = ref(null);
+    const marketPanel = ref(null);
+    const chipsRail = ref(null);
+    const floatingCard = ref(null);
+    const marketCard = ref(null);
+    const marketVideo = ref(null);
+
+    const stage = ref(0);
+    const row = ref(0);
+    const chipsRunning = ref(false);
+    const floatRunning = ref(false);
+    const videoPlaying = ref(false);
+    const staticMode = ref(false);
     const inView = ref(false);
     const stageCount = showcaseContent.dealer.stages.length;
     const rowCount = showcaseContent.market.rows.length;
-    const noteCount = showcaseContent.reminders.notes.length;
-    const stage = computed(() => tick.value % (stageCount + 1));
-    const row = computed(() => tick.value % (rowCount + 1));
-    const note = computed(() => Math.floor(tick.value / 2) % noteCount);
-    const progress = computed(() => Math.round((row.value / rowCount) * 100));
-    let timer = 0;
-    let observer;
+    const progress = computed(() => Math.round(row.value / rowCount * 100));
 
-    const start = () => { if (!timer) timer = window.setInterval(() => { tick.value++; }, 1500); };
-    const stop = () => { clearInterval(timer); timer = 0; };
+    let observer = null;
+    let motionQuery = null;
+    let timer = null;
+    let disposed = false;
+    const visible = new Set();
+    let dealerActive = false;
+    let marketActive = false;
 
-    onMounted(() => {
-        // Reduced motion: show a calm, partly completed state and never animate.
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            tick.value = 3;
-            inView.value = true;
+    const stop = () => {
+        if (timer !== null) clearInterval(timer);
+        timer = null;
+    };
+    const start = () => {
+        if (timer !== null) return;
+        timer = window.setInterval(() => {
+            if (dealerActive) stage.value = (stage.value + 1) % (stageCount + 1);
+            if (marketActive) row.value = (row.value + 1) % (rowCount + 1);
+        }, STEP_MS);
+    };
+
+    // Optional video never autoplays outside the visible marketplace card.
+    let videoRequested = false;
+    const syncVideo = (shouldPlay) => {
+        const video = marketVideo.value;
+        if (!video) return;
+        if (!shouldPlay) {
+            videoRequested = false;
+            video.pause();
+            videoPlaying.value = false;
             return;
         }
-        observer = new IntersectionObserver(([entry]) => {
-            inView.value = entry.isIntersecting;
-            entry.isIntersecting ? start() : stop();
-        }, { threshold: 0.2 });
-        observer.observe(root.value);
+        if (videoRequested) return;
+        videoRequested = true;
+        const promise = video.play();
+        promise?.catch(() => {
+            // Keep the still photo if playback is blocked.
+            videoPlaying.value = false;
+        });
+    };
+    const onVideoPlaying = () => {
+        if (!disposed && videoRequested) videoPlaying.value = true;
+    };
+    const onVideoPaused = () => { videoPlaying.value = false; };
+
+    const update = () => {
+        if (disposed) return;
+        const canAnimate = !document.hidden && !staticMode.value;
+        const isVisible = element => visible.has(element.value);
+        dealerActive = canAnimate && isVisible(dealerPanel);
+        marketActive = canAnimate && isVisible(marketPanel);
+        chipsRunning.value = canAnimate && isVisible(chipsRail);
+        floatRunning.value = canAnimate && isVisible(floatingCard);
+        inView.value = isVisible(root);
+        if (dealerActive || marketActive) start();
+        else stop();
+        syncVideo(canAnimate && isVisible(marketCard));
+    };
+
+    const onMotionChange = () => {
+        staticMode.value = !!motionQuery?.matches || !('IntersectionObserver' in window);
+        if (staticMode.value) {
+            stage.value = Math.min(3, stageCount);
+            row.value = Math.min(3, rowCount);
+        }
+        update();
+    };
+
+    onMounted(() => {
+        if (!root.value) return;
+        motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        document.addEventListener('visibilitychange', update);
+        if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
+        else motionQuery.addListener?.(onMotionChange);
+        onMotionChange();
+        if (!('IntersectionObserver' in window)) return;
+        observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    visible.add(entry.target);
+                } else {
+                    visible.delete(entry.target);
+                }
+            }
+            update();
+        }, { threshold: 0 });
+        for (const target of [root, dealerPanel, marketPanel, chipsRail, floatingCard, marketCard]) {
+            if (target.value) observer.observe(target.value);
+        }
     });
 
     onBeforeUnmount(() => {
+        disposed = true;
         stop();
         observer?.disconnect();
+        visible.clear();
+        document.removeEventListener('visibilitychange', update);
+        if (motionQuery?.removeEventListener) motionQuery.removeEventListener('change', onMotionChange);
+        else motionQuery?.removeListener?.(onMotionChange);
+        syncVideo(false);
     });
 
-    return { root, stage, row, note, progress, inView };
+    return {
+        root, dealerPanel, marketPanel, chipsRail, floatingCard, marketCard, marketVideo,
+        stage, row, progress, inView, chipsRunning, floatRunning, staticMode,
+        videoPlaying, onVideoPlaying, onVideoPaused
+    };
 }
