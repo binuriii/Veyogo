@@ -1,381 +1,654 @@
+
+/* =========================================
+   VEYOGO — TESTIMONIALS
+   Performance-optimized section
+========================================= */
+
 .ts-sec {
-  --ts-radius: 28px;
-  --ts-w: clamp(260px, 28vw, 460px);
-  --ts-h: calc(var(--ts-w) * 1.265);
-  --ts-gap: clamp(16px, 2vw, 32px);
-  --ts-bg: #ffffff;
-  --ts-ink: var(--ink, #111);
-  --ts-star: #e8962f;
+    --ts-radius: 28px;
+    --ts-w: clamp(260px, 28vw, 460px);
+    --ts-h: calc(var(--ts-w) * 1.265);
+    --ts-gap: clamp(16px, 2vw, 32px);
 
-  /* Fallbacks so the section still works if the global tokens are missing */
-  --ts-max: var(--max, 1280px);
-  --ts-pad-x: var(--section-padding-x, 24px);
+    --ts-bg: #ffffff;
+    --ts-ink: var(--ink, #111);
+    --ts-star: #e8962f;
 
-  /* Was clamp(9vh, 4vw, 9vh), which always resolved to 9vh */
-  padding: clamp(64px, 9vh, 110px) 0;
-  background: var(--ts-bg);
-  color: var(--ts-ink);
-  overflow: hidden;
+    --ts-max: var(--max, 1280px);
+    --ts-pad-x: var(--section-padding-x, 24px);
+
+    padding: clamp(64px, 9vh, 110px) 0;
+
+    background: var(--ts-bg);
+    color: var(--ts-ink);
+
+    overflow: hidden;
 }
+
+.ts-sec,
+.ts-sec * {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   INNER CONTAINER
+========================================= */
 
 .ts-sec .ts__inner {
-  width: min(var(--ts-max), calc(100% - 2 * var(--ts-pad-x)));
-  margin-inline: auto;
+    width: min(
+        var(--ts-max),
+        calc(100% - 2 * var(--ts-pad-x))
+    );
+
+    margin-inline: auto;
 }
 
+/* =========================================
+   HEADER
+========================================= */
+
 .ts-sec .ts__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 40px;
-  margin-bottom: clamp(36px, 5vw, 64px);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 40px;
+
+    margin-bottom: clamp(36px, 5vw, 64px);
 }
 
 .ts-sec .ts__pill {
-  display: inline-block;
-  padding: 9px 20px;
-  border: 1px solid #e3e3e3;
-  border-radius: 100px;
-  font-size: 14px;
-  background: #fff;
-}
+    display: inline-block;
 
-/* Class-based so global h2 / p rules can't override it */
+    padding: 9px 20px;
+
+    border: 1px solid #e3e3e3;
+    border-radius: 100px;
+
+    font-size: 14px;
+
+    background: #fff;
+}
 
 .ts-sec .ts__title {
-  max-width: 640px;
-  margin: 18px 0 0;
-  font-size: clamp(36px, 4.4vw, 58px);
-  line-height: 1.05;
-  letter-spacing: -.05em;
-  font-weight: 500;
-  color: var(--ts-ink);
-  text-wrap: balance;
+    max-width: 640px;
+
+    margin: 18px 0 0;
+
+    font-size: clamp(36px, 4.4vw, 58px);
+    line-height: 1.05;
+    letter-spacing: -.05em;
+    font-weight: 500;
+
+    color: var(--ts-ink);
+
+    text-wrap: balance;
 }
 
-/* ---------- Trust block (avatars, count, stars) ---------- */
+/* =========================================
+   TRUST BLOCK
+========================================= */
 
 .ts-sec .ts-trust {
-  --face: 40px;
-  --pitch: 32px;
+    --face: 40px;
+    --pitch: 32px;
 
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  flex: none;
-  margin-top: 6px;
+    display: grid;
+    justify-items: center;
+
+    gap: 8px;
+
+    flex: none;
+
+    margin-top: 6px;
 }
 
 .ts-sec .ts-trust__label {
-  margin: 0;
-  font-size: 18px;
-  letter-spacing: -.02em;
-  color: #4a4a4a;
+    margin: 0;
+
+    font-size: 18px;
+    letter-spacing: -.02em;
+
+    color: #4a4a4a;
 }
 
 .ts-sec .ts-trust__faces {
-  display: flex;
-  align-items: center;
+    display: flex;
+    align-items: center;
 }
+
+/* =========================================
+   AVATAR WINDOW
+========================================= */
 
 .ts-sec .ts-trust__window {
-  position: relative;
-  z-index: 1;
-  flex: none;
-  width: calc(var(--face) + var(--pitch) * (var(--vis, 3) - 1));
-  height: var(--face);
-  overflow: hidden;
+    position: relative;
+    z-index: 1;
+
+    flex: none;
+
+    width: calc(
+        var(--face) +
+        var(--pitch) * (var(--vis, 3) - 1)
+    );
+
+    height: var(--face);
+
+    overflow: hidden;
 }
+
+/* =========================================
+   AVATAR STRIP
+========================================= */
 
 .ts-sec .ts-trust__strip {
-  display: flex;
-  width: max-content;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  transition: transform .7s cubic-bezier(.65, 0, .25, 1); /* keep in sync with SLIDE_MS in the JS */
+    display: flex;
+
+    width: max-content;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    transition:
+        transform .7s cubic-bezier(.65, 0, .25, 1);
 }
+
+/* Reset without transition */
 
 .ts-sec .ts-trust__strip.is-still {
-  transition: none;
+    transition: none;
 }
+
+/* Disable transitions outside the viewport */
+
+.ts-sec .ts-trust:not(.is-active) .ts-trust__strip {
+    transition: none;
+}
+
+/* =========================================
+   AVATAR ITEMS
+========================================= */
 
 .ts-sec .ts-trust__strip li {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: var(--face);
-  height: var(--face);
-  margin-right: calc(var(--pitch) - var(--face));
-  border: 2px solid var(--ts-bg);
-  border-radius: 50%;
-  overflow: hidden;
-  background: #3a2a22;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 500;
+    display: grid;
+    place-items: center;
+
+    flex: none;
+
+    width: var(--face);
+    height: var(--face);
+
+    margin-right: calc(var(--pitch) - var(--face));
+
+    border: 2px solid var(--ts-bg);
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    background: #3a2a22;
+    color: #fff;
+
+    font-size: 15px;
+    font-weight: 500;
 }
 
-.ts-sec .ts-trust__strip li[data-tone="0"] { background: #2d4a63; }
+.ts-sec .ts-trust__strip li[data-tone="0"] {
+    background: #2d4a63;
+}
 
-.ts-sec .ts-trust__strip li[data-tone="1"] { background: #5a2a22; }
+.ts-sec .ts-trust__strip li[data-tone="1"] {
+    background: #5a2a22;
+}
 
-.ts-sec .ts-trust__strip li[data-tone="2"] { background: #4a3f52; }
+.ts-sec .ts-trust__strip li[data-tone="2"] {
+    background: #4a3f52;
+}
 
-.ts-sec .ts-trust__strip li[data-tone="3"] { background: #3d5a3a; }
+.ts-sec .ts-trust__strip li[data-tone="3"] {
+    background: #3d5a3a;
+}
 
 .ts-sec .ts-trust__strip li.has-img {
-  background: #e9e9e9;
+    background: #e9e9e9;
 }
 
 .ts-sec .ts-trust__strip img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
 }
 
+/* =========================================
+   ANIMATED COUNTER
+========================================= */
+
 .ts-sec .ts-count {
-  position: relative;
-  z-index: 2;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--face);
-  height: var(--face);
-  margin-left: -8px;
-  padding: 0 11px;
-  border: 2px solid var(--ts-bg);
-  border-radius: 100px;
-  background: #111;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1;
+    position: relative;
+    z-index: 2;
+
+    flex: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: var(--face);
+    height: var(--face);
+
+    margin-left: -8px;
+    padding: 0 11px;
+
+    border: 2px solid var(--ts-bg);
+    border-radius: 100px;
+
+    background: #111;
+    color: #fff;
+
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
 }
 
 .ts-sec .ts-count__reel {
-  display: block;
-  height: 1em;
-  overflow: hidden;
+    display: block;
+
+    height: 1em;
+
+    overflow: hidden;
 }
 
 .ts-sec .ts-count__col {
-  display: block;
-  transition: transform .7s cubic-bezier(.65, 0, .25, 1);
+    display: block;
+
+    transition:
+        transform .7s cubic-bezier(.65, 0, .25, 1);
+}
+
+.ts-sec .ts-trust:not(.is-active) .ts-count__col {
+    transition: none;
 }
 
 .ts-sec .ts-count__col i {
-  display: block;
-  height: 1em;
-  font-style: normal;
-  line-height: 1;
-  text-align: center;
+    display: block;
+
+    height: 1em;
+
+    font-style: normal;
+    line-height: 1;
+    text-align: center;
 }
 
+/* =========================================
+   TRUST STARS
+========================================= */
+
 .ts-sec .ts-trust__stars {
-  display: flex;
-  gap: 4px;
-  align-self: flex-end;
+    display: flex;
+
+    gap: 4px;
+
+    align-self: flex-end;
 }
 
 .ts-sec .ts-trust__stars svg {
-  width: 18px;
-  height: 18px;
-  fill: var(--ts-star);
+    width: 18px;
+    height: 18px;
+
+    fill: var(--ts-star);
 }
 
-/* ---------- Card row ---------- */
+/* =========================================
+   FULL-WIDTH CARD RAIL
+========================================= */
 
 .ts-sec .ts-rail {
-  overflow: hidden;
+    position: relative;
+
+    width: 100%;
+
+    overflow: hidden;
 }
+
+/* =========================================
+   OPTIMIZED MARQUEE
+========================================= */
 
 .ts-sec .ts-rail__track {
-  display: flex;
-  width: max-content;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+    display: flex;
 
-  will-change: transform;
-  animation: ts-marquee 48s linear infinite;
-}
+    width: max-content;
 
-/* Pause on hover only for devices that really hover.
-   On touch screens :hover sticks after a tap and would freeze the row. */
-@media (hover: hover) {
-  .ts-sec .ts-rail:hover .ts-rail__track {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    /* Paused until the image rail becomes visible */
+
+    animation: ts-marquee 48s linear infinite;
     animation-play-state: paused;
-  }
 }
 
-/* margin (not gap) so that moving by 50% repeats perfectly */
-.ts-sec .ts-card {
-  position: relative;
-  box-sizing: border-box;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: var(--ts-w);
-  height: var(--ts-h);
-  margin: 0 var(--ts-gap) 0 0;
-  padding: 0;
-  border-radius: var(--ts-radius);
-  overflow: hidden;
-  isolation: isolate;
-  color: #fff;
-  background: var(--ts-fallback, #1a1a1a);
-  clip-path: inset(0 round var(--ts-radius));
+/* Run only when visible */
+
+.ts-sec .ts-rail.is-visible .ts-rail__track {
+    animation-play-state: running;
 }
+
+/* Pause on desktop hover */
+
+@media (hover: hover) and (pointer: fine) {
+    .ts-sec .ts-rail.is-visible:hover .ts-rail__track {
+        animation-play-state: paused;
+    }
+}
+
+/* =========================================
+   TESTIMONIAL CARDS
+========================================= */
+
+.ts-sec .ts-card {
+    position: relative;
+
+    box-sizing: border-box;
+
+    flex: 0 0 var(--ts-w);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: var(--ts-w);
+    height: var(--ts-h);
+
+    margin: 0 var(--ts-gap) 0 0;
+    padding: 0;
+
+    border-radius: var(--ts-radius);
+
+    overflow: hidden;
+    isolation: isolate;
+
+    color: #fff;
+
+    background: var(--ts-fallback, #1a1a1a);
+}
+
+/* =========================================
+   IMAGE OVERLAY
+========================================= */
 
 .ts-sec .ts-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgb(0 0 0 / .35) 0, rgb(0 0 0 / 0) 28%, rgb(0 0 0 / .1) 52%, rgb(10 8 8 / .9) 100%);
-  pointer-events: none;
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    background: linear-gradient(
+        180deg,
+        rgb(0 0 0 / .35) 0,
+        rgb(0 0 0 / 0) 28%,
+        rgb(0 0 0 / .1) 52%,
+        rgb(10 8 8 / .9) 100%
+    );
+
+    pointer-events: none;
 }
 
-.ts-sec .ts-card[data-tone="sky"]   { --ts-fallback: linear-gradient(170deg, #2f6fb0 0, #1c4676 55%, #101c2c 100%); }
+/* =========================================
+   FALLBACK BACKGROUNDS
+========================================= */
 
-.ts-sec .ts-card[data-tone="warm"]  { --ts-fallback: radial-gradient(70% 45% at 50% 30%, #6b5233 0, transparent 70%), #1c1612; }
+.ts-sec .ts-card[data-tone="sky"] {
+    --ts-fallback: linear-gradient(
+        170deg,
+        #2f6fb0 0,
+        #1c4676 55%,
+        #101c2c 100%
+    );
+}
 
-.ts-sec .ts-card[data-tone="rust"]  { --ts-fallback: linear-gradient(170deg, #b4451f 0, #6e2713 55%, #1a0e0a 100%); }
+.ts-sec .ts-card[data-tone="warm"] {
+    --ts-fallback:
+        radial-gradient(
+            70% 45% at 50% 30%,
+            #6b5233 0,
+            transparent 70%
+        ),
+        #1c1612;
+}
 
-.ts-sec .ts-card[data-tone="night"] { --ts-fallback: radial-gradient(70% 50% at 70% 40%, #2a2220 0, transparent 70%), #0d0c0c; }
+.ts-sec .ts-card[data-tone="rust"] {
+    --ts-fallback: linear-gradient(
+        170deg,
+        #b4451f 0,
+        #6e2713 55%,
+        #1a0e0a 100%
+    );
+}
+
+.ts-sec .ts-card[data-tone="night"] {
+    --ts-fallback:
+        radial-gradient(
+            70% 50% at 70% 40%,
+            #2a2220 0,
+            transparent 70%
+        ),
+        #0d0c0c;
+}
+
+/* =========================================
+   CARD IMAGE
+========================================= */
 
 .ts-sec .ts-card__img {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
 }
 
+/* =========================================
+   CARD HEADER
+========================================= */
+
 .ts-sec .ts-card__who {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 0;
-  padding: 34px 36px 0;
-  white-space: nowrap;
+    display: flex;
+    align-items: baseline;
+
+    gap: 8px;
+
+    margin: 0;
+    padding: 34px 36px 0;
+
+    white-space: nowrap;
 }
 
 .ts-sec .ts-card__name {
-  flex: none;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -.02em;
-  color: #fff;
+    flex: none;
+
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+
+    color: #fff;
 }
 
 .ts-sec .ts-card__dash {
-  flex: none;
-  font-style: normal;
-  color: #fafafa;
+    flex: none;
+
+    font-style: normal;
+
+    color: #fafafa;
 }
 
 .ts-sec .ts-card__role {
-  min-width: 0;
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: -.01em;
-  color: #fafafa;
-  overflow: hidden;
-  text-overflow: ellipsis;
+    min-width: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -.01em;
+
+    color: #fafafa;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
+/* =========================================
+   CARD BODY
+========================================= */
+
 .ts-sec .ts-card__body {
-  padding: 0 36px 44px;
+    padding: 0 36px 44px;
 }
 
 .ts-sec .ts-card__stat {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 36px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -.045em;
-  color: #fff;
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -.045em;
+
+    color: #fff;
 }
 
 .ts-sec .ts-card__text {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1.28;
-  letter-spacing: -.02em;
-  color: #fff;
-  white-space: pre-line;
+    margin: 0;
+
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.28;
+    letter-spacing: -.02em;
+
+    color: #fff;
+
+    white-space: pre-line;
 }
+
+/* =========================================
+   SEAMLESS SCROLL ANIMATION
+========================================= */
 
 @keyframes ts-marquee {
-  to { transform: translateX(-50%); }
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
 }
 
-/* ---------- Responsive ---------- */
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
 
 @media (max-width: 1000px) {
-  .ts-sec .ts__head {
-    flex-direction: column;
-    gap: 24px;
-  }
+    .ts-sec .ts__head {
+        flex-direction: column;
+        gap: 24px;
+    }
 
-  .ts-sec .ts-trust {
-    justify-items: start;
-  }
+    .ts-sec .ts-trust {
+        justify-items: start;
+    }
 
-  .ts-sec .ts-trust__stars {
-    align-self: flex-start;
-  }
+    .ts-sec .ts-trust__stars {
+        align-self: flex-start;
+    }
 }
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
 @media (max-width: 600px) {
-  .ts-sec {
-    --ts-w: 276px;
-    --ts-h: 420px;
-    --ts-gap: 16px;
-    --ts-radius: 22px;
-    --ts-pad-x: 16px;
-  }
+    .ts-sec {
+        --ts-w: 276px;
+        --ts-h: 420px;
+        --ts-gap: 16px;
+        --ts-radius: 22px;
+        --ts-pad-x: 16px;
+    }
 
-  .ts-sec .ts-card__who {
-    padding: 26px 24px 0;
-  }
+    .ts-sec .ts-card__who {
+        padding: 26px 24px 0;
+    }
 
-  .ts-sec .ts-card__body {
-    padding: 0 24px 32px;
-  }
+    .ts-sec .ts-card__body {
+        padding: 0 24px 32px;
+    }
 
-  .ts-sec .ts-card__text {
-    font-size: 17px;
-  }
+    .ts-sec .ts-card__text {
+        font-size: 17px;
+    }
 
-  .ts-sec .ts-card__stat {
-    font-size: 30px;
-  }
+    .ts-sec .ts-card__stat {
+        font-size: 30px;
+    }
 }
 
-/* ---------- Reduced motion ---------- */
+/* =========================================
+   MANUAL SCROLL FALLBACK
+========================================= */
+
+.ts-sec .ts-rail.is-static {
+    overflow-x: auto;
+
+    padding-inline: var(--ts-pad-x);
+}
+
+.ts-sec .ts-rail.is-static .ts-rail__track {
+    animation: none;
+    transform: none;
+}
+
+.ts-sec .ts-rail.is-static .ts-card[aria-hidden="true"] {
+    display: none;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .ts-sec *, .ts-sec *::before, .ts-sec *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+    .ts-sec *,
+    .ts-sec *::before,
+    .ts-sec *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 
-  /* No marquee: let people scroll the row by hand and hide the duplicate set */
-  .ts-sec .ts-rail {
-    overflow-x: auto;
-    padding-inline: var(--ts-pad-x);
-  }
+    .ts-sec .ts-rail {
+        overflow-x: auto;
 
-  .ts-sec .ts-card[aria-hidden="true"] {
-    display: none;
-  }
+        padding-inline: var(--ts-pad-x);
+    }
+
+    .ts-sec .ts-rail__track {
+        transform: none !important;
+    }
+
+    .ts-sec .ts-card[aria-hidden="true"] {
+        display: none;
+    }
 }

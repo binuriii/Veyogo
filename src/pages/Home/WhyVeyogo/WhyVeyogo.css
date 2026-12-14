@@ -1,222 +1,399 @@
-/* Why Veyogo: heading + four icon features, full-bleed row of tall and short image cards. */
+
+/* =========================================
+   WHY VEYOGO
+   Optimized layout and marquee animation
+========================================= */
 
 .wv {
-  --wv-radius: 28px;
-  --wv-w: clamp(260px, 25.5vw, 420px);
-  --wv-gap: clamp(14px, 1.4vw, 20px);
-  --wv-bg: #ffffff;
-  --wv-ink: var(--ink, #111);
-  --wv-muted: #6b6b6b;
-  --wv-line: #e8e8e8;
+    --wv-radius: 28px;
+    --wv-w: clamp(260px, 25.5vw, 420px);
+    --wv-gap: clamp(14px, 1.4vw, 20px);
 
-  /* Fallbacks so the section still works if the global tokens are missing */
-  --wv-max: var(--max, 1280px);
-  --wv-pad-x: var(--section-padding-x, 24px);
+    --wv-bg: #ffffff;
+    --wv-ink: var(--ink, #111);
+    --wv-muted: #6b6b6b;
+    --wv-line: #e8e8e8;
 
-  /* Was clamp(9vh, 4vw, 9vh), which always resolved to 9vh */
-  padding: clamp(64px, 9vh, 110px) 0;
-  background: var(--wv-bg);
-  color: var(--wv-ink);
-  overflow: hidden;
+    --wv-max: var(--max, 1280px);
+    --wv-pad-x: var(--section-padding-x, 24px);
+
+    padding: clamp(64px, 9vh, 110px) 0;
+
+    background: var(--wv-bg);
+    color: var(--wv-ink);
+
+    overflow: hidden;
 }
+
+.wv,
+.wv * {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   INNER CONTAINER
+========================================= */
 
 .wv .wv__inner {
-  width: min(var(--wv-max), calc(100% - 2 * var(--wv-pad-x)));
-  margin-inline: auto;
+    width: min(
+        var(--wv-max),
+        calc(100% - 2 * var(--wv-pad-x))
+    );
+
+    margin-inline: auto;
 }
+
+/* =========================================
+   HEADER
+========================================= */
 
 .wv .wv__head {
-  display: grid;
-  /* minmax(0, ...) stops long content from stretching a column */
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  align-items: start;
-  gap: 60px;
-  margin-bottom: clamp(48px, 6vw, 80px);
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.15fr);
+
+    align-items: start;
+
+    gap: 60px;
+
+    margin-bottom: clamp(48px, 6vw, 80px);
 }
+
+/* =========================================
+   INTRO CONTENT
+========================================= */
 
 .wv .wv__pill {
-  display: inline-block;
-  padding: 9px 20px;
-  border: 1px solid #e3e3e3;
-  border-radius: 100px;
-  font-size: 14px;
-  background: #fff;
+    display: inline-block;
+
+    padding: 9px 20px;
+
+    border: 1px solid #e3e3e3;
+    border-radius: 100px;
+
+    font-size: 14px;
+
+    background: #fff;
 }
 
-/* Class-based text styles so global h2 / p rules can't override them */
-
 .wv .wv__title {
-  max-width: 560px;
-  margin: 18px 0 0;
-  font-size: clamp(36px, 4.4vw, 62px);
-  line-height: 1.02;
-  letter-spacing: -.055em;
-  font-weight: 500;
-  color: var(--wv-ink);
-  text-wrap: balance;
+    max-width: 560px;
+
+    margin: 18px 0 0;
+
+    font-size: clamp(36px, 4.4vw, 62px);
+    line-height: 1.02;
+    letter-spacing: -.055em;
+    font-weight: 500;
+
+    color: var(--wv-ink);
+
+    text-wrap: balance;
 }
 
 .wv .wv__text {
-  max-width: 440px;
-  margin: 28px 0 0;
-  font-size: 19px;
-  line-height: 1.6;
-  letter-spacing: -.015em;
-  color: var(--wv-muted);
+    max-width: 440px;
+
+    margin: 28px 0 0;
+
+    font-size: 19px;
+    line-height: 1.6;
+    letter-spacing: -.015em;
+
+    color: var(--wv-muted);
 }
 
-/* ---------- Features (2 x 2) ---------- */
+/* =========================================
+   FEATURES — 2 X 2 GRID
+========================================= */
 
 .wv .wv__features {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 64px 48px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 64px 48px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
 }
 
+.wv .wv-feature {
+    min-width: 0;
+}
+
+/* =========================================
+   FEATURE ICON
+========================================= */
+
 .wv .wv-feature__icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--wv-line);
-  border-radius: 14px;
-  background: #fff;
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid var(--wv-line);
+    border-radius: 14px;
+
+    background: #fff;
 }
 
 .wv .wv-feature__icon svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
+/* =========================================
+   FEATURE TYPOGRAPHY
+========================================= */
+
 .wv .wv-feature__title {
-  margin: 28px 0 0;
-  font-size: 21px;
-  font-weight: 500;
-  letter-spacing: -.03em;
-  color: var(--wv-ink);
+    margin: 28px 0 0;
+
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: -.03em;
+
+    color: var(--wv-ink);
 }
 
 .wv .wv-feature__text {
-  margin: 12px 0 0;
-  max-width: 300px;
-  font-size: 17px;
-  line-height: 1.5;
-  letter-spacing: -.015em;
-  color: var(--wv-muted);
+    max-width: 300px;
+
+    margin: 12px 0 0;
+
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: -.015em;
+
+    color: var(--wv-muted);
 }
 
-/* ---------- Image row ---------- */
+/* =========================================
+   FULL-WIDTH IMAGE RAIL
+========================================= */
 
 .wv .wv-rail {
-  overflow: hidden;
+    position: relative;
+
+    width: 100%;
+
+    overflow: hidden;
 }
+
+/* =========================================
+   OPTIMIZED MARQUEE TRACK
+========================================= */
 
 .wv .wv-rail__track {
-  display: flex;
-  align-items: flex-start; /* tops line up, heights differ */
-  width: max-content;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+    display: flex;
+    align-items: flex-start;
 
-  will-change: transform;
-  animation: wv-marquee 60s linear infinite;
-}
+    width: max-content;
 
-/* Pause on hover only for devices that really hover.
-   On touch screens :hover sticks after a tap and would freeze the row. */
-@media (hover: hover) {
-  .wv .wv-rail:hover .wv-rail__track {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    /* Paused by default */
+    animation: wv-marquee 60s linear infinite;
     animation-play-state: paused;
-  }
 }
 
-/* margin (not gap) so that moving by 50% repeats perfectly */
+/* Run only while visible */
+
+.wv .wv-rail.is-visible .wv-rail__track {
+    animation-play-state: running;
+}
+
+/* Pause while hovering on desktop */
+
+@media (hover: hover) and (pointer: fine) {
+    .wv .wv-rail.is-visible:hover .wv-rail__track {
+        animation-play-state: paused;
+    }
+}
+
+/* =========================================
+   IMAGE CARDS
+========================================= */
+
 .wv .wv-shot {
-  position: relative;
-  box-sizing: border-box;
-  flex: none;
-  width: var(--wv-w);
-  margin: 0 var(--wv-gap) 0 0;
-  padding: 0;
-  border-radius: var(--wv-radius);
-  overflow: hidden;
-  background: var(--wv-fallback, #111);
-  /* keeps rounded corners in Safari with images */
-  clip-path: inset(0 round var(--wv-radius));
+    position: relative;
+
+    flex: 0 0 var(--wv-w);
+
+    width: var(--wv-w);
+
+    margin: 0 var(--wv-gap) 0 0;
+    padding: 0;
+
+    border-radius: var(--wv-radius);
+
+    overflow: hidden;
+
+    background: var(--wv-fallback, #111);
 }
 
-.wv .wv-shot.is-short { height: calc(var(--wv-w) * .75); }
+/* Card heights */
 
-.wv .wv-shot.is-tall  { height: calc(var(--wv-w) * 1.4); }
+.wv .wv-shot.is-short {
+    height: calc(var(--wv-w) * .75);
+}
 
-.wv .wv-shot[data-tone="night"] { --wv-fallback: radial-gradient(70% 50% at 30% 70%, #2a2a2d 0, transparent 70%), #0b0b0c; }
+.wv .wv-shot.is-tall {
+    height: calc(var(--wv-w) * 1.4);
+}
 
-.wv .wv-shot[data-tone="steel"] { --wv-fallback: linear-gradient(160deg, #4a5560 0, #232a31 60%, #0e1114 100%); }
+/* =========================================
+   IMAGE FALLBACK BACKGROUNDS
+========================================= */
 
-.wv .wv-shot[data-tone="rust"]  { --wv-fallback: linear-gradient(160deg, #b4451f 0, #5a2412 55%, #140b08 100%); }
+.wv .wv-shot[data-tone="night"] {
+    --wv-fallback:
+        radial-gradient(
+            70% 50% at 30% 70%,
+            #2a2a2d 0,
+            transparent 70%
+        ),
+        #0b0b0c;
+}
+
+.wv .wv-shot[data-tone="steel"] {
+    --wv-fallback:
+        linear-gradient(
+            160deg,
+            #4a5560 0,
+            #232a31 60%,
+            #0e1114 100%
+        );
+}
+
+.wv .wv-shot[data-tone="rust"] {
+    --wv-fallback:
+        linear-gradient(
+            160deg,
+            #b4451f 0,
+            #5a2412 55%,
+            #140b08 100%
+        );
+}
+
+/* =========================================
+   IMAGES
+========================================= */
 
 .wv .wv-shot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
 }
+
+/* =========================================
+   SEAMLESS MARQUEE ANIMATION
+========================================= */
 
 @keyframes wv-marquee {
-  to { transform: translateX(-50%); }
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
 }
 
-/* ---------- Responsive ---------- */
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
 
 @media (max-width: 1000px) {
-  .wv .wv__head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-  }
+    .wv .wv__head {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
+    }
 }
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
 @media (max-width: 600px) {
-  .wv {
-    --wv-w: 260px;
-    --wv-gap: 14px;
-    --wv-radius: 22px;
-    --wv-pad-x: 16px;
-  }
+    .wv {
+        --wv-w: 260px;
+        --wv-gap: 14px;
+        --wv-radius: 22px;
+        --wv-pad-x: 16px;
+    }
 
-  .wv .wv__features {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-  }
+    .wv .wv__features {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
 
-  .wv .wv-feature__title {
-    margin-top: 20px;
-  }
+    .wv .wv-feature__title {
+        margin-top: 20px;
+    }
 }
 
-/* ---------- Reduced motion ---------- */
+/* =========================================
+   MANUAL SCROLL FALLBACK
+========================================= */
 
-@media (prefers-reduced-motion: reduce) {
-  .wv *, .wv *::before, .wv *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  /* No marquee: let people scroll the row by hand and hide the duplicate set */
-  .wv .wv-rail {
+.wv .wv-rail.is-static {
     overflow-x: auto;
     padding-inline: var(--wv-pad-x);
-  }
+}
 
-  .wv .wv-shot[aria-hidden="true"] {
+.wv .wv-rail.is-static .wv-rail__track {
+    animation: none;
+    transform: none;
+}
+
+.wv .wv-rail.is-static .wv-shot[aria-hidden="true"] {
     display: none;
-  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .wv *,
+    .wv *::before,
+    .wv *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .wv .wv-rail {
+        overflow-x: auto;
+        padding-inline: var(--wv-pad-x);
+    }
+
+    .wv .wv-rail__track {
+        transform: none !important;
+    }
+
+    .wv .wv-shot[aria-hidden="true"] {
+        display: none;
+    }
 }

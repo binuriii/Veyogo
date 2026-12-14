@@ -1,12 +1,10 @@
 /* Product showcase: three cards, chip carousel, image cards with slow motion. */
-
 .ps {
   --ps-radius: 28px;
   --ps-ink: var(--ink, #000);
   --ps-muted: #5d6368;
   --ps-bg: #ffffff;
   --ps-grey: #e8e8e8;
-
   /* Grey, green and black cards */
   --ps-black: #131516;
   --ps-leaf: #2f6a22;
@@ -17,20 +15,16 @@
   --ps-night: #070809;
   --ps-yellow: #f6c640;
   --ps-screen: #f7f7f7;
-
   /* Brand hover for the button */
   --ps-hover: #63364e;
-
-  padding: clamp(9vh, 4vw, 9vh) 0;
+  padding: 9vh 0;
   background: var(--ps-bg);
   color: var(--ps-ink);
 }
-
 .ps__inner {
-  width: min(var(--max), calc(100% - 2 * var(--section-padding-x)));
+  width: min(var(--max, 1280px), calc(100% - 2 * var(--section-padding-x, 24px)));
   margin-inline: auto;
 }
-
 /* Eyebrow, title and paragraph are centered */
 .ps__head {
   display: flex;
@@ -40,7 +34,6 @@
   margin-bottom: 48px;
   text-align: center;
 }
-
 .ps__pill {
   display: inline-block;
   padding: 9px 20px;
@@ -49,7 +42,6 @@
   font-size: 14px;
   background: #fff;
 }
-
 .ps__head h2 {
   max-width: 720px;
   margin: 18px auto 0;
@@ -59,7 +51,6 @@
   font-weight: 500;
   text-wrap: balance;
 }
-
 .ps__head p {
   max-width: 520px;
   margin: 0 auto;
@@ -67,41 +58,34 @@
   line-height: 1.5;
   letter-spacing: -.01em;
 }
-
 .ps__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 30px;
 }
-
 .ps-card {
+  min-width: 0;
   position: relative;
   overflow: hidden;
   isolation: isolate;
   padding: 40px;
   border-radius: var(--ps-radius);
-  /* keeps rounded corners in Safari with animated images */
-  clip-path: inset(0 round var(--ps-radius));
-  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  /* Rounded corners without extra masks. */
 }
-
 .ps-card h3 {
   margin: 0;
   font-size: 26px;
   letter-spacing: -.04em;
   font-weight: 500;
 }
-
 .ps-card h3 a {
   color: inherit;
   text-decoration: none;
 }
-
 .ps-card h3 a:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-
 .ps-card__text {
   max-width: 440px;
   margin: 8px 0 0;
@@ -110,7 +94,6 @@
   letter-spacing: -.015em;
   opacity: .72;
 }
-
 /* Background photo used by the marketplace and parts cards */
 .ps-card__img {
   position: absolute;
@@ -120,14 +103,11 @@
   height: 100%;
   object-fit: cover;
 }
-
 /* ---------- 1. Dealer (grey card) ---------- */
-
 .ps-dealer {
   background: var(--ps-grey);
   padding-bottom: 28px;
 }
-
 .ps-panel {
   margin: 36px 0 28px;
   padding: 34px 20px 30px;
@@ -135,21 +115,18 @@
   background: #fff;
   text-align: center;
 }
-
 .ps-panel h4 {
   margin: 0 0 6px;
   font-size: 22px;
   letter-spacing: -.035em;
   font-weight: 600;
 }
-
 .ps-panel p {
   margin: 0 auto;
   max-width: 340px;
   font-size: 14px;
   color: var(--ps-muted);
 }
-
 .ps-stages {
   display: flex;
   justify-content: space-between;
@@ -158,7 +135,6 @@
   padding: 0;
   list-style: none;
 }
-
 .ps-stages li {
   flex: 1;
   min-width: 0;
@@ -169,7 +145,6 @@
   color: #9a9a9a;
   transition: color .4s;
 }
-
 .ps-stages__dot {
   position: relative;
   display: grid;
@@ -183,7 +158,6 @@
   font-size: 17px;
   transition: background .4s, color .4s, transform .4s;
 }
-
 .ps-stages__dot i {
   position: absolute;
   top: -4px;
@@ -198,46 +172,62 @@
   font-size: 10px;
   font-style: normal;
 }
-
 .ps-stages .is-done .ps-stages__dot {
   background: var(--ps-black);
   color: #fff;
 }
-
 .ps-stages .is-now .ps-stages__dot {
   background: var(--ps-flame);
   color: #fff;
   transform: scale(1.08);
 }
-
 .ps-stages .is-done, .ps-stages .is-now {
   color: #3a3d3f;
 }
-
 /* Chip carousel (auto-scrolling, pauses on hover) */
-
 .ps-chips {
   margin: 0 -40px;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  position: relative;
 }
-
 .ps-chips__track {
   display: flex;
   width: max-content;
-  gap: 14px;
+  gap: 0;
   margin: 0;
-  padding: 10px 7px;
+  padding: 10px 0;
   list-style: none;
   animation: ps-marquee 38s linear infinite;
-}
-
-.ps-chips:hover .ps-chips__track {
   animation-play-state: paused;
 }
-
+.ps-chips.is-running .ps-chips__track {
+  animation-play-state: running;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ps-chips.is-running:hover .ps-chips__track {
+    animation-play-state: paused;
+  }
+}
+/* Static edge fades instead of masking the moving track. */
+.ps-chips::before, .ps-chips::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 8%;
+  z-index: 1;
+  pointer-events: none;
+}
+.ps-chips::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--ps-grey), transparent);
+}
+.ps-chips::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--ps-grey), transparent);
+}
 .ps-chips li {
+  flex: none;
+  margin-right: 14px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -249,7 +239,6 @@
   letter-spacing: -.02em;
   white-space: nowrap;
 }
-
 .ps-chips__dot {
   width: 28px;
   height: 28px;
@@ -257,35 +246,28 @@
   background: #8a35f0;
   box-shadow: 0 0 16px #8a35f088;
 }
-
 .ps-chips__dot[data-tone="1"] { background: #2a7da6; box-shadow: 0 0 16px #2a7da688; }
-
 .ps-chips__dot[data-tone="2"] { background: var(--ps-badge); box-shadow: 0 0 16px #4dbb3688; }
-
 /* Moves the chip carousel half its width, then repeats */
 @keyframes ps-marquee {
   to { transform: translateX(-50%); }
 }
-
 /* ---------- 2. Marketplace (green card with real photo) ---------- */
-
 .ps-market {
   background: var(--ps-leaf);
   color: #fff;
 }
-
 .ps-market__bg {
   /* fallback when no photo or video is set */
   position: absolute;
   inset: 0;
-  z-index: -3;
+  z-index: -2;
   overflow: hidden;
   background:
     radial-gradient(60% 50% at 20% 25%, #2f6a28 0, transparent 70%),
     radial-gradient(55% 55% at 85% 80%, #285a22 0, transparent 70%),
     linear-gradient(160deg, #1d4a1c, #0e2a10);
 }
-
 .ps-market__bg video {
   position: absolute;
   inset: 0;
@@ -293,12 +275,7 @@
   height: 100%;
   object-fit: cover;
 }
-
-.ps-market .ps-card__img {
-  /* slow push-in so the still photo feels like video */
-  animation: ps-kenburns 26s ease-in-out infinite alternate;
-}
-
+/* Marketplace photo remains static. */
 .ps-market::after {
   /* light shade so text stays readable on the photo */
   content: "";
@@ -308,25 +285,16 @@
   background: linear-gradient(180deg, rgb(0 0 0 / .38) 0, rgb(0 0 0 / .12) 38%, rgb(0 0 0 / .18) 70%, rgb(0 0 0 / .45) 100%);
   pointer-events: none;
 }
-
 .ps-market .ps-card__text {
   color: #e9f2e5;
   opacity: .92;
 }
-
-@keyframes ps-kenburns {
-  from { transform: scale(1) translate3d(0, 0, 0); }
-  to   { transform: scale(1.14) translate3d(-2%, -1.5%, 0); }
-}
-
 .ps-board {
   margin-top: 36px;
   border: 1px solid rgb(255 255 255 / .16);
   border-radius: 22px;
-  background: rgb(6 20 8 / .5);
-  backdrop-filter: blur(6px);
+  background: rgb(6 20 8 / .76);
 }
-
 .ps-board__top {
   display: flex;
   justify-content: space-between;
@@ -335,18 +303,15 @@
   padding: 22px 24px;
   border-bottom: 1px solid rgb(255 255 255 / .14);
 }
-
 .ps-board__top strong {
   display: block;
   font-size: 18px;
   font-weight: 500;
 }
-
 .ps-board__top span {
   font-size: 14px;
   opacity: .72;
 }
-
 .ps-board__top b {
   display: flex;
   align-items: center;
@@ -355,7 +320,6 @@
   font-size: 17px;
   white-space: nowrap;
 }
-
 .ps-board__top b .ps-board__pct {
   padding: 4px 10px;
   border-radius: 100px;
@@ -363,7 +327,6 @@
   font-size: 15px;
   opacity: 1;
 }
-
 .ps-board ul {
   display: grid;
   gap: 10px;
@@ -371,7 +334,6 @@
   padding: 18px;
   list-style: none;
 }
-
 .ps-board li {
   display: flex;
   justify-content: space-between;
@@ -384,18 +346,15 @@
   font-size: 16px;
   transition: background .5s, border-color .5s, transform .5s;
 }
-
 .ps-board li em {
   font-style: normal;
   opacity: .8;
 }
-
 .ps-board__name {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-
 .ps-board__name i {
   display: grid;
   place-items: center;
@@ -407,34 +366,28 @@
   font-style: normal;
   color: #fff;
 }
-
 .ps-board li:not(.is-done) .ps-board__name i {
   display: none;
 }
-
 .ps-board .is-done {
   background: var(--ps-leaf);
   border-color: var(--ps-leaf-line);
 }
-
 .ps-board .is-now {
   background: #1a1d1e;
   border-color: rgb(255 255 255 / .45);
   transform: translateX(4px);
 }
-
 /* ---------- 3. Spare parts (black card) ---------- */
-
 .ps-parts {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   min-height: 520px;
   padding-bottom: 0;
   background: var(--ps-night);
   color: #ffffff;
 }
-
 .ps-parts::after {
   /* soft teal spotlight from the top */
   content: "";
@@ -444,12 +397,10 @@
   background: conic-gradient(from 180deg at 36% -10%, transparent 164deg, rgb(70 140 160 / .3) 176deg, transparent 190deg);
   pointer-events: none;
 }
-
 .ps-parts .ps-card__text {
   color: #ffffff;
   opacity: 1;
 }
-
 .ps-btn {
   display: inline-flex;
   align-items: center;
@@ -463,33 +414,28 @@
   text-decoration: none;
   transition: transform .25s, box-shadow .25s, background .25s, color .25s;
 }
-
 .ps-btn:hover {
   background: var(--ps-hover);
   color: #fff;
   transform: translateY(-2px);
   box-shadow: 0 10px 30px rgb(99 54 78 / .45);
 }
-
 .ps-parts__copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding-bottom: 40px;
 }
-
 .ps-parts__note {
   margin: auto 0 0;
   padding-top: 120px;
   font-size: 16px;
   color: #f9fafb;
 }
-
 .ps-parts__stage {
   position: relative;
   min-height: 460px;
 }
-
 .ps-phone {
   position: absolute;
   right: 6%;
@@ -503,7 +449,6 @@
   background: var(--ps-screen);
   color: #14171a;
 }
-
 .ps-phone__bar {
   display: flex;
   justify-content: space-between;
@@ -511,14 +456,12 @@
   padding: 8px 18px 0;
   font-size: 13px;
 }
-
 .ps-phone__bar i {
   width: 96px;
   height: 26px;
   border-radius: 20px;
   background: #000;
 }
-
 .ps-phone__head {
   display: flex;
   justify-content: space-between;
@@ -526,7 +469,6 @@
   gap: 12px;
   padding: 34px 18px 16px;
 }
-
 .ps-phone__head strong {
   max-width: 150px;
   font-size: 20px;
@@ -534,7 +476,6 @@
   letter-spacing: -.03em;
   font-weight: 500;
 }
-
 .ps-phone__head span {
   padding: 8px 14px;
   border-radius: 100px;
@@ -543,14 +484,12 @@
   font-size: 13px;
   font-weight: 500;
 }
-
 .ps-phone__tiles {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 14px;
   padding: 0 8px;
 }
-
 .ps-tile {
   display: grid;
   align-content: end;
@@ -562,7 +501,6 @@
   box-shadow: 0 6px 14px rgb(0 0 0 / .05);
   font-size: 13px;
 }
-
 .ps-tile span {
   justify-self: start;
   margin-bottom: auto;
@@ -572,19 +510,12 @@
   color: #fff;
   font-size: 11px;
 }
-
 .ps-tile strong { font-size: 15px; font-weight: 600; color: #1a1c1e; }
-
 .ps-tile small { color: #6b6e70; font-size: 12px; }
-
 .ps-tile[data-tone="green"]  { --t-bg: #dcefd2; --t-fg: #5bc23f; outline: 2px solid #6fcf55; outline-offset: -2px; }
-
 .ps-tile[data-tone="violet"] { --t-bg: #ead9f8; --t-fg: #a45cf0; }
-
 .ps-tile[data-tone="orange"] { --t-bg: #f7d8cd; --t-fg: #f0532a; }
-
 .ps-tile[data-tone="blue"]   { --t-bg: #dbe0f7; --t-fg: #5a60f2; }
-
 .ps-float {
   position: absolute;
   z-index: 2;
@@ -597,15 +528,17 @@
   color: #14171a;
   box-shadow: 0 20px 50px rgb(0 0 0 / .45);
   animation: ps-bob 6s ease-in-out infinite;
+  animation-play-state: paused;
 }
-
+.ps-float.is-running {
+  animation-play-state: running;
+}
 .ps-float strong {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 14px;
 }
-
 .ps-float strong span {
   padding: 2px 9px;
   border-radius: 100px;
@@ -613,7 +546,6 @@
   color: #1a1c1e;
   font-size: 11px;
 }
-
 .ps-float ul {
   display: grid;
   gap: 10px;
@@ -622,13 +554,11 @@
   list-style: none;
   font-size: 12px;
 }
-
 .ps-float li {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-
 .ps-float li i {
   display: grid;
   place-items: center;
@@ -641,85 +571,88 @@
   font-size: 8px;
   font-style: normal;
 }
-
 .ps-float li.is-done { text-decoration: line-through; font-weight: 600; }
-
 .ps-float li.is-done i { background: var(--ps-badge); }
-
-
 @keyframes ps-bob {
   50% { transform: translateY(-8px); }
 }
-
 /* ---------- Responsive ---------- */
-
 @media (max-width: 1000px) {
   .ps__grid {
     grid-template-columns: 1fr;
   }
-
   .ps-parts {
     grid-template-columns: 1fr;
   }
-
   .ps-parts__note {
     padding-top: 28px;
   }
-
   .ps-parts__stage {
     min-height: 500px;
   }
-
   .ps-phone {
     right: 50%;
     transform: translateX(50%);
   }
-
   .ps-float {
     left: 0;
     top: 60px;
   }
 }
-
 @media (max-width: 600px) {
   .ps {
     --ps-radius: 22px;
   }
-
   .ps__inner {
     width: calc(100% - 32px);
   }
-
   .ps-card {
     padding: 28px 22px;
   }
-
   .ps-chips {
     margin: 0 -22px;
   }
-
   .ps-stages__dot {
     width: 38px;
     height: 38px;
     font-size: 14px;
   }
-
   .ps-stages li {
     font-size: 10px;
   }
-
   .ps-float {
     display: none;
   }
 }
-
+/* Manual-scroll fallback when animation is disabled. */
+.ps-chips.is-static {
+  overflow-x: auto;
+}
+.ps-chips.is-static .ps-chips__track {
+  animation: none;
+  transform: none;
+}
+.ps-chips.is-static li[aria-hidden="true"] {
+  display: none;
+}
+.ps-chips.is-static::before, .ps-chips.is-static::after {
+  display: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .ps *, .ps *::before, .ps *::after {
     animation: none !important;
     transition: none !important;
   }
-
   .ps-chips {
     overflow-x: auto;
   }
+  .ps-chips li[aria-hidden="true"],
+  .ps-chips::before,
+  .ps-chips::after {
+    display: none;
+  }
 }
+/* Optional video is layered over the static photo only while playing. */
+.ps-market__bg.has-photo { background: transparent; }
+.ps-market__bg video { opacity: 0; }
+.ps-market__bg video.is-playing { opacity: 1; }
