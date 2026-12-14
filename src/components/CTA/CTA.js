@@ -1,5 +1,5 @@
 
-import vehicle from '../../assets/Footer/FooterVehicle.webp';
+import vehicle from '../../assets/Footer/FooterVehicle.png';
 
 export const bannerImage = vehicle;
 
