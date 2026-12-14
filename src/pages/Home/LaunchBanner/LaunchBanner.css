@@ -1,355 +1,673 @@
-/* Launch banner: centered eyebrow and title, then a photo card, a headline and a wide button. */
-
 .lb {
-  --lb-radius: 28px;
-  --lb-bg: #ffffff;
-  --lb-ink: var(--ink, #111);
-  --lb-muted: #5d6368;
-  --lb-accent: #2e2b7a;
-  --lb-soft: #f3f4f7;
-  --lb-gap: 18px;
+    --lb-radius: 28px;
+    --lb-bg: #ffffff;
+    --lb-soft: #f6f6f6;
+    --lb-ink: #111111;
+    --lb-muted: #626262;
+    --lb-accent: #4A2639;
+    --lb-hover: #63364E;
+    --lb-teal: #123B48;
 
-  padding: clamp(9vh, 4vw, 9vh) 0;
-  background: var(--lb-bg);
-  color: var(--lb-ink);
+    width: 100%;
+    padding: clamp(9vh, 4vw, 9vh) 0;
+
+    background: var(--lb-bg);
+    color: var(--lb-ink);
+}
+
+.lb,
+.lb * {
+    box-sizing: border-box;
 }
 
 .lb__inner {
-  width: min(var(--max), calc(100% - 2 * var(--section-padding-x)));
-  margin-inline: auto;
+    width: min(
+        var(--max, 1440px),
+        calc(100% - 2 * var(--section-padding-x, 48px))
+    );
+
+    margin-inline: auto;
 }
 
-/* ---------- Centered eyebrow and title ---------- */
+/* =========================================
+   SECTION HEADING
+========================================= */
 
 .lb__head {
-  display: grid;
-  justify-items: center;
-  margin-bottom: clamp(36px, 5vw, 64px);
-  text-align: center;
+    display: grid;
+    justify-items: center;
+
+    text-align: center;
+
+    margin-bottom: clamp(40px, 5vw, 72px);
 }
 
 .lb__pill {
-  display: inline-block;
-  padding: 9px 20px;
-  border: 1px solid #e3e3e3;
-  border-radius: 100px;
-  font-size: 14px;
-  background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px 20px;
+
+    border: 1px solid #e3e3e3;
+    border-radius: 100px;
+
+    background: #ffffff;
+
+    font-size: 14px;
+    font-weight: 400;
 }
 
 .lb__head h2 {
-  max-width: 720px;
-  margin: 18px 0 0;
-  font-size: clamp(36px, 4.4vw, 62px);
-  line-height: 1.02;
-  letter-spacing: -.055em;
-  font-weight: 500;
-  text-wrap: balance;
+    max-width: 760px;
+
+    margin: 18px 0 0;
+
+    font-size: clamp(36px, 4.4vw, 62px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+
+    text-wrap: balance;
 }
 
-/* ---------- Banner ----------
-   Every size inside the frame is a share of the frame width (cqw), so the
-   banner keeps the exact proportions of the design at any width. */
-
-.lb-frame {
-  container-type: inline-size;
-  width: 100%; /* same content width as every other section (--max and --section-padding-x) */
-}
+/* =========================================
+   MAIN GRID
+========================================= */
 
 .lb-banner {
-  display: grid;
-  grid-template-columns: 34% 1fr;
-  grid-template-rows: auto 10cqw;
-  grid-template-areas:
-    "photo copy"
-    "badge btn";
-  gap: 1cqw .5cqw;
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 32%)
+        minmax(0, 1fr);
+
+    align-items: stretch;
+
+    gap: clamp(28px, 4.5vw, 70px);
+
+    min-height: clamp(460px, 39vw, 620px);
 }
 
+
 .lb-banner__photo {
-  grid-area: photo;
-  position: relative;
-  aspect-ratio: 196 / 239;
-  margin: 0;
-  border-radius: 3.5cqw;
-  overflow: hidden;
-  background:
-    radial-gradient(70% 45% at 50% 20%, #8ec3ea 0, transparent 70%),
-    linear-gradient(170deg, #cfe6f6 0, #7fb4dc 55%, #2e5f8e 100%);
-  /* keeps rounded corners in Safari with images */
-  clip-path: inset(0 round 3.5cqw);
+    position: relative;
+
+    min-width: 0;
+    min-height: 100%;
+
+    margin: 0;
+
+    border-radius: var(--lb-radius);
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: var(--lb-teal);
+
+    clip-path: inset(
+        0 round var(--lb-radius)
+    );
 }
 
 .lb-banner__photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
 }
 
-/* Headline: three lines, with a small note beside the first and the last */
+.lb-corner {
+    position: absolute;
+
+    z-index: 2;
+
+    width: 19px;
+    height: 19px;
+
+    border-color: rgba(255, 255, 255, .7);
+    border-style: solid;
+    border-width: 0;
+
+    pointer-events: none;
+}
+
+.lb-corner--tl {
+    top: 22px;
+    left: 22px;
+
+    border-top-width: 1.5px;
+    border-left-width: 1.5px;
+
+    border-top-left-radius: 10px;
+}
+
+.lb-corner--tr {
+    top: 22px;
+    right: 22px;
+
+    border-top-width: 1.5px;
+    border-right-width: 1.5px;
+
+    border-top-right-radius: 10px;
+}
+
+.lb-corner--bl {
+    bottom: 22px;
+    left: 22px;
+
+    border-bottom-width: 1.5px;
+    border-left-width: 1.5px;
+
+    border-bottom-left-radius: 10px;
+}
+
+.lb-corner--br {
+    bottom: 22px;
+    right: 22px;
+
+    border-bottom-width: 1.5px;
+    border-right-width: 1.5px;
+
+    border-bottom-right-radius: 10px;
+}
+
+
+.lb-banner__right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+
+    gap: clamp(32px, 4vw, 60px);
+}
+
+/* Introductory paragraph */
+
 .lb-banner__copy {
-  grid-area: copy;
-  display: grid;
-  align-content: center;
-  padding-left: 4.9cqw;
+    display: block;
+
+    width: 100%;
+
+    padding: 0;
 }
 
-.lb-banner__copy h3 {
-  display: grid;
-  margin: 0;
-  font-size: 5.4cqw;
-  line-height: 1.15;
-  letter-spacing: .02em;
-  font-weight: 500;
-  text-transform: uppercase;
-  color: #111;
+.lb-banner__copy p {
+    margin: 0;
+
+    font-size: clamp(21px, 1.8vw, 36px);
+    line-height: 1.22;
+    font-weight: 400;
+    letter-spacing: -0.045em;
+
+    text-indent: clamp(28px, 4vw, 65px);
+
+    color: var(--lb-ink);
 }
 
-.lb-line {
-  display: flex;
-  align-items: center;
-  gap: 3cqw;
-  white-space: nowrap;
+
+.lb-banner__cards {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    align-items: stretch;
+
+    gap: 14px;
 }
 
-.lb-line.is-last {
-  justify-content: space-between;
+
+.lb-insight {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: clamp(280px, 25vw, 370px);
+
+    padding: clamp(18px, 1.8vw, 28px);
+
+    border-radius: var(--lb-radius);
+
+    background: var(--lb-soft);
 }
 
-.lb-line small {
-  max-width: 21cqw;
-  font-size: 1.7cqw;
-  font-weight: 400;
-  line-height: 1.35;
-  letter-spacing: 0;
-  text-transform: none;
-  white-space: normal;
-  color: #333;
+.lb-insight__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
 }
 
-.lb-line.is-last small {
-  max-width: 26cqw;
+.lb-insight__header > span {
+    font-size: clamp(12px, 1.05vw, 16px);
+    font-weight: 500;
+    line-height: 1.35;
 }
 
-/* Notes are anchored to the headline lines, so their gap stays fixed.
-   The negative margin lets a tall note extend away from the headline
-   without making its line taller. */
-.lb-line:first-child small {
-  align-self: flex-end;
-  margin: -8cqw 0 2cqw; /* 2cqw = space under the top note */
+.lb-insight__icon {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+    color: var(--lb-ink);
 }
 
-.lb-line.is-last small {
-  align-self: flex-start;
-  margin: 2cqw 0 -6cqw; /* 2cqw = space above the bottom note */
+.lb-insight__icon svg {
+    width: 17px;
+    height: 17px;
+
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
 }
 
-/* Badge under the photo */
-.lb-banner__badge {
-  grid-area: badge;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.6cqw;
-  padding: 0 1cqw;
-  border-radius: 3cqw;
-  background: #f6f7f9;
+/* =========================================
+   INFORMATION CONTENT
+========================================= */
+
+.lb-insight__body {
+    margin-top: auto;
+
+    padding-top: 38px;
 }
 
-.lb-banner__badge strong {
-  font-size: 2.9cqw;
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: .01em;
-  white-space: nowrap;
-  color: #050505;
+.lb-insight__value {
+    font-size: clamp(32px, 3.3vw, 54px);
+    font-weight: 600;
+
+    line-height: 1.05;
+    letter-spacing: -0.06em;
 }
 
-.lb-banner__badge small {
-  max-width: 13cqw;
-  font-size: 1.45cqw;
-  line-height: 1.35;
-  color: #555;
+.lb-insight__value span {
+    display: inline-block;
+
+    margin-left: 4px;
+
+    font-size: clamp(15px, 1.35vw, 22px);
+    font-weight: 400;
+
+    letter-spacing: -0.035em;
 }
 
-/* Wide button with a soft, cloudy background */
+.lb-insight__body p {
+    max-width: 300px;
+
+    margin: 18px 0 20px;
+
+    font-size: clamp(14px, 1.12vw, 17px);
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+
+    color: var(--lb-muted);
+}
+
+/* =========================================
+   CTA BUTTON
+========================================= */
+
 .lb-banner__btn {
-  grid-area: btn;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.6cqw;
-  border-radius: 3.4cqw;
-  background:
-    radial-gradient(28% 70% at 10% 20%, rgb(255 255 255 / .95) 0, transparent 72%),
-    radial-gradient(30% 80% at 38% 85%, rgb(190 212 230 / .9) 0, transparent 72%),
-    radial-gradient(26% 70% at 62% 10%, rgb(255 255 255 / .9) 0, transparent 72%),
-    radial-gradient(30% 80% at 88% 80%, rgb(175 200 222 / .85) 0, transparent 72%),
-    #dfe9f1;
-  color: #111;
-  font-size: 2.6cqw;
-  font-weight: 700;
-  letter-spacing: -.01em;
-  text-decoration: none;
-  transition: transform .25s, box-shadow .25s;
-}
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-.lb-banner__btn svg {
-  width: 2.4cqw;
-  height: 2.4cqw;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform .25s;
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: 100px;
+
+    background: var(
+        --button-primary,
+        var(--lb-accent)
+    );
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
 }
 
 .lb-banner__btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgb(46 43 122 / .18);
+    background: var(
+        --button-hover,
+        var(--lb-hover)
+    );
+
+    color: #ffffff;
 }
 
-.lb-banner__btn:hover svg {
-  transform: translateX(4px);
+.lb-banner__btn:focus-visible {
+    outline: 2px solid var(--lb-accent);
+    outline-offset: 4px;
 }
 
-/* ---------- Responsive ---------- */
+/* =========================================
+   FEATURE IMAGE CARD
+========================================= */
 
-@media (max-width: 760px) {
-  /* same side padding as the other sections on small screens */
-  .lb__inner {
-    width: calc(100% - 32px);
-  }
+.lb-feature {
+    display: flex;
 
-  .lb-banner {
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-    grid-template-areas:
-      "photo"
-      "copy"
-      "badge"
-      "btn";
-    gap: 14px;
-  }
+    min-width: 0;
 
-  .lb-banner__photo {
-    aspect-ratio: 4 / 3;
-    border-radius: 22px;
-    clip-path: inset(0 round 22px);
-  }
+    padding: 16px;
 
-  .lb-banner__copy {
-    padding: 8px 0;
-  }
+    border-radius: var(--lb-radius);
 
-  .lb-banner__copy h3 {
-    font-size: clamp(30px, 9vw, 44px);
-  }
-
-  .lb-line,
-  .lb-line.is-last {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 8px;
-    white-space: normal;
-  }
-
-  /* the last line shows the headline first, then its note */
-  .lb-line.is-last span {
-    order: -1;
-  }
-
-  .lb-line:first-child small,
-  .lb-line.is-last small {
-    align-self: auto;
-    margin: 0 0 10px;
-  }
-
-  .lb-line small,
-  .lb-line.is-last small {
-    max-width: 320px;
-    margin: 0 0 10px;
-    font-size: 14px;
-  }
-
-  .lb-banner__badge {
-    flex-wrap: wrap;
-    padding: 18px 24px;
-    border-radius: 20px;
-  }
-
-  .lb-banner__badge strong {
-    font-size: 24px;
-  }
-
-  .lb-banner__badge small {
-    max-width: none;
-    font-size: 13px;
-  }
-
-  .lb-banner__btn {
-    min-height: 68px;
-    border-radius: 20px;
-    font-size: 18px;
-  }
-
-  .lb-banner__btn svg {
-    width: 20px;
-    height: 20px;
-  }
+    background: var(--lb-soft);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .lb *, .lb *::before, .lb *::after {
+.lb-feature__image {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+
+    width: 100%;
+    min-height: 100%;
+
+    border-radius: 19px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: var(--lb-teal);
+}
+
+.lb-feature__image img {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+/* =========================================
+   BOTTOM BLACK GRADIENT
+========================================= */
+
+.lb-feature__overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, .88) 0%,
+        rgba(0, 0, 0, .58) 22%,
+        rgba(0, 0, 0, .12) 55%,
+        transparent 80%
+    );
+
+    pointer-events: none;
+}
+
+/* =========================================
+   IMAGE TEXT
+========================================= */
+
+.lb-feature__content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+
+    padding: clamp(16px, 1.7vw, 26px);
+
+    color: #ffffff;
+}
+
+.lb-feature__content h3 {
+    margin: 0 0 8px;
+
+    font-size: clamp(20px, 1.7vw, 27px);
+    font-weight: 500;
+
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+
+    color: #ffffff;
+}
+
+.lb-feature__content p {
+    margin: 0;
+
+    font-size: clamp(12px, 1.05vw, 16px);
+    line-height: 1.45;
+
+    color: rgba(255, 255, 255, .88);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .lb-banner {
+        grid-template-columns:
+            minmax(0, 34%)
+            minmax(0, 1fr);
+
+        min-height: 460px;
+
+        gap: 28px;
+    }
+
+    .lb-banner__copy p {
+        font-size: clamp(21px, 2.6vw, 28px);
+    }
+
+    .lb-banner__right {
+        gap: 30px;
+    }
+
+    .lb-insight {
+        min-height: 280px;
+
+        padding: 18px;
+    }
+
+    .lb-feature {
+        padding: 12px;
+    }
+
+    .lb-insight__value {
+        font-size: 34px;
+    }
+
+    .lb-insight__value span {
+        font-size: 16px;
+    }
+}
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 850px) {
+
+    .lb-banner {
+        grid-template-columns: 1fr;
+
+        gap: 28px;
+    }
+
+    .lb-banner__photo {
+        min-height: 0;
+
+        aspect-ratio: 16 / 10;
+    }
+
+    .lb-banner__right {
+        gap: 30px;
+    }
+
+    .lb-banner__copy p {
+        font-size: clamp(24px, 3.8vw, 32px);
+    }
+
+    .lb-insight {
+        min-height: 320px;
+
+        padding: 24px;
+    }
+
+    .lb-feature {
+        min-height: 320px;
+
+        padding: 14px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 560px) {
+
+    .lb {
+        --lb-radius: 22px;
+
+        padding: 55px 0;
+    }
+
+    .lb__inner {
+        width: calc(100% - 32px);
+    }
+
+    .lb__head {
+        margin-bottom: 32px;
+    }
+
+    .lb__head h2 {
+        font-size: clamp(32px, 8.5vw, 42px);
+        line-height: 1.08;
+    }
+
+    .lb-banner {
+        gap: 24px;
+    }
+
+    .lb-banner__photo {
+        aspect-ratio: 4 / 5;
+    }
+
+    .lb-banner__copy p {
+        font-size: 23px;
+        line-height: 1.3;
+
+        text-indent: 28px;
+    }
+
+    .lb-banner__right {
+        gap: 26px;
+    }
+
+    .lb-banner__cards {
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+    .lb-insight {
+        min-height: 290px;
+
+        padding: 22px;
+    }
+
+    .lb-insight__header > span {
+        font-size: 14px;
+    }
+
+    .lb-insight__value {
+        font-size: 44px;
+    }
+
+    .lb-insight__value span {
+        font-size: 20px;
+    }
+
+    .lb-insight__body p {
+        font-size: 15px;
+    }
+
+    .lb-banner__btn {
+        min-height: 50px;
+    }
+
+    .lb-feature {
+        min-height: 340px;
+
+        padding: 12px;
+    }
+
+    .lb-feature__content {
+        padding: 20px;
+    }
+
+    .lb-feature__content h3 {
+        font-size: 24px;
+    }
+
+    .lb-feature__content p {
+        font-size: 14px;
+    }
+}
+
+/* =========================================
+   PREVENT GLOBAL ANIMATIONS
+========================================= */
+
+.lb,
+.lb *,
+.lb *::before,
+.lb *::after {
+    animation: none !important;
     transition: none !important;
-  }
 }
 
-/* ---------- Scroll-in animation ----------
-   Uses `translate` (not `transform`) so it doesn't clash with the
-   button's hover transform. Hidden state only applies when JS armed it. */
-
-.lb.is-armed [data-reveal] {
-  opacity: 0;
-  translate: 0 36px;
-  transition:
-    opacity .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s),
-    translate .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s);
+.lb-banner__photo img,
+.lb-feature__image img,
+.lb-banner__btn {
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
 }
 
-.lb.is-in [data-reveal] {
-  opacity: 1;
-  translate: 0 0;
-}
-
-/* keep the button's hover transition alongside the reveal */
-.lb.is-armed .lb-banner__btn[data-reveal] {
-  transition:
-    opacity .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s),
-    translate .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s),
-    transform .25s,
-    box-shadow .25s;
-}
-
-/* slow photo zoom-out as it appears */
-.lb.is-armed .lb-banner__photo img {
-  scale: 1.15;
-  transition: scale 1.6s cubic-bezier(.22, 1, .36, 1) .2s;
-}
-
-.lb.is-in .lb-banner__photo img {
-  scale: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lb.is-armed [data-reveal],
-  .lb.is-armed .lb-banner__photo img {
-    opacity: 1;
-    translate: none;
-    scale: none;
-    transition: none !important;
-  }
+.lb-banner__btn:hover {
+    transform: none !important;
+    box-shadow: none !important;
 }

@@ -45,11 +45,9 @@
   text-wrap: balance;
 }
 
-/* ---------- Trust badge ---------- */
-
 .ts-trust {
   --face: 40px;
-  --pitch: 32px; /* face width minus overlap */
+  --pitch: 32px;
 
   display: grid;
   justify-items: center;
@@ -70,7 +68,6 @@
   align-items: center;
 }
 
-/* Shows `--vis` avatars; the strip slides left inside it */
 .ts-trust__window {
   position: relative;
   z-index: 1;
@@ -125,13 +122,12 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover; /* works for jpg, png, webp and svg */
+  object-fit: cover;
 }
 
-/* Black badge: fixed "+", rolling digits */
 .ts-count {
   position: relative;
-  z-index: 2; /* above the transformed avatar strip so it is never cut */
+  z-index: 2;
   flex: none;
   display: flex;
   align-items: center;
@@ -180,8 +176,6 @@
   fill: var(--ts-star);
 }
 
-/* ---------- Carousel ---------- */
-
 .ts-rail {
   overflow: hidden;
 }
@@ -199,8 +193,6 @@
   animation-play-state: paused;
 }
 
-/* margin (not gap) so that moving by 50% repeats perfectly.
-   Spacing lives on the inner blocks (not on the li) so a global `li` rule can never remove it. */
 .ts .ts-card {
   position: relative;
   box-sizing: border-box;
@@ -217,12 +209,10 @@
   isolation: isolate;
   color: #fff;
   background: var(--ts-fallback, #1a1a1a);
-  /* keeps rounded corners in Safari with images */
   clip-path: inset(0 round var(--ts-radius));
 }
 
 .ts-card::after {
-  /* dark shade so text stays readable on any photo */
   content: "";
   position: absolute;
   inset: 0;
@@ -248,7 +238,6 @@
   object-fit: cover;
 }
 
-/* Top line: name in bold white, role in ash */
 .ts-card__who {
   display: flex;
   align-items: baseline;
@@ -282,7 +271,6 @@
   text-overflow: ellipsis;
 }
 
-/* Bottom text */
 .ts-card__body {
   padding: 0 36px 44px;
 }
@@ -310,8 +298,6 @@
 @keyframes ts-marquee {
   to { transform: translateX(-50%); }
 }
-
-/* ---------- Responsive ---------- */
 
 @media (max-width: 1000px) {
   .ts__head {

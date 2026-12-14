@@ -1,12 +1,11 @@
-/* Hero: full-screen photo card that starts at the very top of the page.
-   The header floats over it. The photo stays clear at the top, fades to black,
-   and all text sits at the bottom, centered. */
-
 .hr {
   --hr-radius: 40px;
   --hr-bg: #ffffff;
   --hr-hover: #63364e;
-  --hr-gap: 20px; /* white gap above, left, right and below the card */
+  --hr-gap: 20px;
+
+  /* Independent left and right spacing */
+  --hr-padding-x: 35px;
 
   position: relative;
   z-index: 0;
@@ -14,40 +13,62 @@
   background: var(--hr-bg);
 }
 
-.hr__inner {
-  width: min(var(--max), calc(100% - 2 * var(--section-padding-x)));
+/* Independent from main CSS container width */
+
+.hr .hr__inner {
+  width: calc(100% - 2 * var(--hr-padding-x));
+  max-width: none;
   margin-inline: auto;
+  padding-inline: 0;
 }
 
-/* ---------- Card (fills the screen, starts at the top) ---------- */
+/* =========================================
+   HERO CARD
+========================================= */
 
 .hr-card {
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+
   height: calc(100vh - 2 * var(--hr-gap));
   height: calc(100svh - 2 * var(--hr-gap));
   min-height: 680px;
+
   overflow: hidden;
   isolation: isolate;
-  /* rounded on all four corners */
+
   border-radius: var(--hr-radius);
   background: #000;
   color: #fff;
-  /* keeps rounded corners in Safari with animated images */
+
+  /* Keeps rounded corners in Safari */
   clip-path: inset(0 round var(--hr-radius));
 }
+
+/* =========================================
+   BACKGROUND IMAGE
+========================================= */
 
 .hr-card__bg {
   position: absolute;
   inset: 0;
   z-index: -2;
   overflow: hidden;
-  /* fallback when no photo is added */
+
+  /* Fallback when no photo is added */
   background:
-    radial-gradient(60% 45% at 30% 20%, #8a3a1a 0, transparent 70%),
-    radial-gradient(50% 40% at 80% 30%, #5a2410 0, transparent 70%),
+    radial-gradient(
+      60% 45% at 30% 20%,
+      #8a3a1a 0,
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 40% at 80% 30%,
+      #5a2410 0,
+      transparent 70%
+    ),
     #0b0b0c;
 }
 
@@ -57,17 +78,20 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  /* slow push-in so the still photo feels alive */
+
   animation: hr-zoom 24s ease-in-out infinite alternate;
 }
 
-/* Photo is clear in the middle, fades to solid black behind the text.
-   A very light shade at the very top keeps the header area balanced. */
+/* =========================================
+   BACKGROUND OVERLAY
+========================================= */
+
 .hr-card::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
+
   background: linear-gradient(
     180deg,
     rgb(0 0 0 / .22) 0,
@@ -78,32 +102,49 @@
     #000 86%,
     #000 100%
   );
+
   pointer-events: none;
 }
 
 @keyframes hr-zoom {
-  from { scale: 1; }
-  to   { scale: 1.08; }
+  from {
+    scale: 1;
+  }
+
+  to {
+    scale: 1.08;
+  }
 }
 
-/* ---------- Content (all at the bottom) ---------- */
+/* =========================================
+   HERO CONTENT
+========================================= */
 
 .hr-card__content {
   display: flex;
   flex-direction: column;
   align-items: center;
+
   width: 100%;
   max-width: 1100px;
+
   padding: 0 24px clamp(48px, 8vh, 96px);
+
   text-align: center;
 }
+
+/* =========================================
+   SOCIAL PROOF
+========================================= */
 
 .hr-proof {
   display: flex;
   align-items: center;
   gap: 14px;
+
   font-size: clamp(14px, 1.1vw, 18px);
   letter-spacing: -.01em;
+
   color: #fff;
 }
 
@@ -114,10 +155,13 @@
 .hr-avatars__item {
   width: clamp(36px, 3vw, 48px);
   height: clamp(36px, 3vw, 48px);
+
   margin-left: -10px;
   overflow: hidden;
+
   border: 2px solid rgb(255 255 255 / .9);
   border-radius: 50%;
+
   background: #444;
 }
 
@@ -132,57 +176,123 @@
   object-fit: cover;
 }
 
-/* fallback tones when no avatar photos are added */
-.hr-avatars__item[data-tone="0"] { background: linear-gradient(160deg, #d9b79c, #7a5238); }
-.hr-avatars__item[data-tone="1"] { background: linear-gradient(160deg, #b9c4cf, #4a5560); }
-.hr-avatars__item[data-tone="2"] { background: linear-gradient(160deg, #e3b9a8, #8b4a36); }
-.hr-avatars__item[data-tone="3"] { background: linear-gradient(160deg, #c7cfa8, #55633a); }
-.hr-avatars__item[data-tone="4"] { background: linear-gradient(160deg, #d6c3d9, #5a3f66); }
+/* Avatar fallback colors */
+
+.hr-avatars__item[data-tone="0"] {
+  background: linear-gradient(
+    160deg,
+    #d9b79c,
+    #7a5238
+  );
+}
+
+.hr-avatars__item[data-tone="1"] {
+  background: linear-gradient(
+    160deg,
+    #b9c4cf,
+    #4a5560
+  );
+}
+
+.hr-avatars__item[data-tone="2"] {
+  background: linear-gradient(
+    160deg,
+    #e3b9a8,
+    #8b4a36
+  );
+}
+
+.hr-avatars__item[data-tone="3"] {
+  background: linear-gradient(
+    160deg,
+    #c7cfa8,
+    #55633a
+  );
+}
+
+.hr-avatars__item[data-tone="4"] {
+  background: linear-gradient(
+    160deg,
+    #d6c3d9,
+    #5a3f66
+  );
+}
+
+/* =========================================
+   HERO TYPOGRAPHY
+========================================= */
 
 .hr-card h1 {
   max-width: 13em;
+
   margin: clamp(18px, 2vw, 30px) 0 0;
+
   font-size: clamp(35px, 5vw, 90px);
   line-height: .95;
   letter-spacing: -.06em;
   font-weight: 500;
+
   text-wrap: balance;
 }
 
 .hr-card p {
   max-width: 34em;
+
   margin: clamp(16px, 1.8vw, 28px) 0 0;
+
   font-size: clamp(15px, 1vw, 20px);
   line-height: 1.4;
   letter-spacing: -.02em;
+
   color: rgb(255 255 255 / .8);
+
   text-wrap: balance;
 }
+
+/* =========================================
+   HERO BUTTON
+========================================= */
 
 .hr-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   margin-top: clamp(22px, 2.4vw, 36px);
-  padding: clamp(16px, 1vw, 22px) clamp(22px, 2vw, 30px);
+
+  padding:
+    clamp(16px, 1vw, 22px)
+    clamp(22px, 2vw, 30px);
+
   border-radius: 18px;
+
   background: #fff;
   color: #101214;
+
   font-size: clamp(16px, 1vw, 20px);
   font-weight: 400;
   letter-spacing: -.02em;
   text-decoration: none;
-  transition: transform .25s, box-shadow .25s, background .25s, color .25s;
+
+  transition:
+    transform .25s,
+    box-shadow .25s,
+    background .25s,
+    color .25s;
 }
 
 .hr-btn:hover {
   background: var(--hr-hover);
   color: #fff;
+
   transform: translateY(-2px);
+
   box-shadow: 0 10px 30px rgb(99 54 78 / .45);
 }
 
-/* ---------- Reveal (replays every time the hero comes back into view) ---------- */
+/* =========================================
+   SCROLL REVEAL ANIMATION
+========================================= */
 
 .hr.is-armed .hr-reveal {
   opacity: 0;
@@ -192,33 +302,46 @@
 .hr.is-armed.is-in .hr-reveal {
   opacity: 1;
   translate: 0 0;
+
   transition:
     opacity .8s ease var(--d, 0s),
-    translate .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s);
+    translate .8s cubic-bezier(.2, .7, .2, 1)
+    var(--d, 0s);
 }
 
-/* the button keeps its hover transition next to the reveal */
+/* Preserve button hover during reveal */
+
 .hr.is-armed.is-in .hr-btn.hr-reveal {
   transition:
     opacity .8s ease var(--d, 0s),
-    translate .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s),
+    translate .8s cubic-bezier(.2, .7, .2, 1)
+    var(--d, 0s),
     transform .25s,
     box-shadow .25s,
     background .25s,
     color .25s;
 }
 
-/* ---------- Responsive ---------- */
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
 @media (max-width: 760px) {
   .hr {
     --hr-radius: 26px;
-    --hr-header-h: 84px; /* adjust to your mobile header height */
+    --hr-header-h: 84px;
+
+    /* Independent mobile spacing */
+    --hr-padding-x: 8px;
+
     padding-bottom: 12px;
   }
 
-  .hr__inner {
-    width: calc(100% - 24px);
+  .hr .hr__inner {
+    width: calc(100% - 2 * var(--hr-padding-x));
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 0;
   }
 
   .hr-card {
@@ -240,14 +363,19 @@
   }
 }
 
-/* Reduced motion: show everything straight away, no animation */
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
-  .hr *, .hr *::before, .hr *::after {
+  .hr *,
+  .hr *::before,
+  .hr *::after {
     animation: none !important;
     transition: none !important;
   }
 
-  .hr .hr-reveal {
+  .hr.is-armed .hr-reveal {
     opacity: 1;
     translate: none;
   }
