@@ -1,11 +1,14 @@
 import {
     ref,
     computed,
+    nextTick,
     onMounted,
-    onBeforeUnmount,
-    nextTick
+    onBeforeUnmount
 } from 'vue';
 
+// Loads whatever images exist in src/assets/HomePage/Testimonials.
+// A missing image is skipped (a letter or gradient is used instead), so the build never breaks.
+// Expected names: avatar1 ... avatar3, card1 ... card6 (jpg, jpeg, png, webp, avif or svg).
 const images = import.meta.glob(
     '/src/assets/HomePage/Testimonials/*.{jpg,jpeg,png,webp,avif,svg,JPG,JPEG,PNG,WEBP,AVIF,SVG}',
     {
@@ -15,6 +18,7 @@ const images = import.meta.glob(
     }
 );
 
+// Finds an image regardless of filename capitalization
 const pick = (name) => {
     const key = Object.keys(images).find((path) => {
         const fileName = path
@@ -26,14 +30,12 @@ const pick = (name) => {
         return fileName === name.toLowerCase();
     });
 
-    if (!key) {
+    if (!key && import.meta.env.DEV) {
         console.warn(`[Testimonials] Image not found: ${name}`);
     }
 
     return key ? images[key] : '';
 };
-
-console.log('[Testimonials] Loaded images:', images);
 
 export const testimonialsContent = {
     tag: 'Our customers',
@@ -48,26 +50,10 @@ export const testimonialsContent = {
         visible: 3,
 
         avatars: [
-            {
-                name: 'Autosale',
-                letter: 'A',
-                image: pick('avatar1')
-            },
-            {
-                name: 'Nikoba Global',
-                letter: 'N',
-                image: pick('avatar2')
-            },
-            {
-                name: 'JPNAUTO',
-                letter: 'J',
-                image: pick('avatar3')
-            },
-            {
-                name: 'Machi Impex',
-                letter: 'M',
-                image: pick('avatar1')
-            }
+            { name: 'Autosale', letter: 'A', image: pick('avatar1') },
+            { name: 'Nikoba Global', letter: 'N', image: pick('avatar2') },
+            { name: 'JPNAUTO', letter: 'J', image: pick('avatar3') },
+            { name: 'Machi Impex', letter: 'M', image: pick('avatar1') }
         ],
 
         stars: 5
@@ -121,6 +107,9 @@ export const testimonialsContent = {
     ]
 };
 
+const STEP_MS = 2200;   // time between avatar steps
+const SLIDE_MS = 700;   // must match the strip transition in the CSS
+
 export function useTestimonials() {
     const t = testimonialsContent.trust;
 
@@ -131,54 +120,53 @@ export function useTestimonials() {
 
     const n = t.avatars.length;
 
-    const cards = [
-        ...testimonialsContent.cards,
-        ...testimonialsContent.cards
-    ];
+    // Marquee: cards are rendered twice and moved by half their width
+    const cards = [...testimonialsContent.cards, ...testimonialsContent.cards];
 
-    const faces = [
-        ...t.avatars,
-        ...t.avatars.slice(0, t.visible)
-    ];
+    // Avatar strip: the first `visible` faces are repeated at the end,
+    // so jumping back to 0 after `n` steps looks seamless
+    const faces = [...t.avatars, ...t.avatars.slice(0, t.visible)];
 
-    const sequence = [
-        ...t.counts,
-        ...t.counts.slice(1, -1).reverse()
-    ];
+    // Count goes up and back down: 1 2 3 4 3 2
+    const sequence = [...t.counts, ...t.counts.slice(1, -1).reverse()];
 
-    const count = computed(() =>
-        sequence[tick.value % sequence.length]
-    );
-
-    const digits = computed(() =>
-        String(count.value).split('').map(Number)
-    );
+    const count = computed(() => sequence[tick.value % sequence.length]);
+    const digits = computed(() => String(count.value).split('').map(Number));
 
     let timer = 0;
+    let resetTimer = 0;
     let observer;
+    let inView = false;
+
+    // Jump back to the start without animating.
+    // Driven by a timer instead of `transitionend`, which can be missed
+    // (hidden tab, cancelled transition) and would leave the strip empty.
+    const resetStrip = () => {
+        animate.value = false;
+        shift.value = 0;
+
+        nextTick(() => {
+            // Two frames, so the browser applies the jump before transitions come back
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    animate.value = true;
+                });
+            });
+        });
+    };
 
     const step = () => {
         tick.value++;
         shift.value++;
-    };
 
-    const onSlideEnd = async () => {
-        if (shift.value < n) return;
-
-        animate.value = false;
-        shift.value = 0;
-
-        await nextTick();
-
-        requestAnimationFrame(() => {
-            animate.value = true;
-        });
+        if (shift.value >= n) {
+            clearTimeout(resetTimer);
+            resetTimer = window.setTimeout(resetStrip, SLIDE_MS + 80);
+        }
     };
 
     const start = () => {
-        if (!timer) {
-            timer = window.setInterval(step, 2200);
-        }
+        if (!timer) timer = window.setInterval(step, STEP_MS);
     };
 
     const stop = () => {
@@ -186,32 +174,34 @@ export function useTestimonials() {
         timer = 0;
     };
 
+    // Pause while the tab is in the background
+    const onVisibility = () => {
+        if (document.hidden) stop();
+        else if (inView) start();
+    };
+
     onMounted(() => {
         if (!root.value) return;
 
-        if (
-            window.matchMedia(
-                '(prefers-reduced-motion: reduce)'
-            ).matches
-        ) {
-            return;
-        }
+        // Reduced motion: no timer, no animation
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        observer = new IntersectionObserver(
-            ([entry]) => {
-                entry.isIntersecting ? start() : stop();
-            },
-            {
-                threshold: 0.2
-            }
-        );
+        observer = new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting;
+
+            if (inView && !document.hidden) start();
+            else stop();
+        });
 
         observer.observe(root.value);
+        document.addEventListener('visibilitychange', onVisibility);
     });
 
     onBeforeUnmount(() => {
         stop();
+        clearTimeout(resetTimer);
         observer?.disconnect();
+        document.removeEventListener('visibilitychange', onVisibility);
     });
 
     return {
@@ -221,7 +211,6 @@ export function useTestimonials() {
         faces,
         shift,
         animate,
-        digits,
-        onSlideEnd
+        digits
     };
 }

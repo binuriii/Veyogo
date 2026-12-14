@@ -1,4 +1,4 @@
-.hr {
+.hr-hero {
   --hr-radius: 40px;
   --hr-bg: #ffffff;
   --hr-hover: #63364e;
@@ -15,7 +15,7 @@
 
 /* Independent from main CSS container width */
 
-.hr .hr__inner {
+.hr-hero .hr-hero__inner {
   width: calc(100% - 2 * var(--hr-padding-x));
   max-width: none;
   margin-inline: auto;
@@ -26,7 +26,7 @@
    HERO CARD
 ========================================= */
 
-.hr-card {
+.hr-hero .hr-card {
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -51,7 +51,7 @@
    BACKGROUND IMAGE
 ========================================= */
 
-.hr-card__bg {
+.hr-hero .hr-card__bg {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -72,13 +72,14 @@
     #0b0b0c;
 }
 
-.hr-card__bg img {
+.hr-hero .hr-card__bg img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
 
+  will-change: scale;
   animation: hr-zoom 24s ease-in-out infinite alternate;
 }
 
@@ -86,7 +87,7 @@
    BACKGROUND OVERLAY
 ========================================= */
 
-.hr-card::after {
+.hr-hero .hr-card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -120,7 +121,7 @@
    HERO CONTENT
 ========================================= */
 
-.hr-card__content {
+.hr-hero .hr-card__content {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -137,7 +138,7 @@
    SOCIAL PROOF
 ========================================= */
 
-.hr-proof {
+.hr-hero .hr-proof {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -148,11 +149,11 @@
   color: #fff;
 }
 
-.hr-avatars {
+.hr-hero .hr-avatars {
   display: flex;
 }
 
-.hr-avatars__item {
+.hr-hero .hr-avatars__item {
   width: clamp(36px, 3vw, 48px);
   height: clamp(36px, 3vw, 48px);
 
@@ -165,11 +166,11 @@
   background: #444;
 }
 
-.hr-avatars__item:first-child {
+.hr-hero .hr-avatars__item:first-child {
   margin-left: 0;
 }
 
-.hr-avatars__item img {
+.hr-hero .hr-avatars__item img {
   display: block;
   width: 100%;
   height: 100%;
@@ -178,51 +179,32 @@
 
 /* Avatar fallback colors */
 
-.hr-avatars__item[data-tone="0"] {
-  background: linear-gradient(
-    160deg,
-    #d9b79c,
-    #7a5238
-  );
+.hr-hero .hr-avatars__item[data-tone="0"] {
+  background: linear-gradient(160deg, #d9b79c, #7a5238);
 }
 
-.hr-avatars__item[data-tone="1"] {
-  background: linear-gradient(
-    160deg,
-    #b9c4cf,
-    #4a5560
-  );
+.hr-hero .hr-avatars__item[data-tone="1"] {
+  background: linear-gradient(160deg, #b9c4cf, #4a5560);
 }
 
-.hr-avatars__item[data-tone="2"] {
-  background: linear-gradient(
-    160deg,
-    #e3b9a8,
-    #8b4a36
-  );
+.hr-hero .hr-avatars__item[data-tone="2"] {
+  background: linear-gradient(160deg, #e3b9a8, #8b4a36);
 }
 
-.hr-avatars__item[data-tone="3"] {
-  background: linear-gradient(
-    160deg,
-    #c7cfa8,
-    #55633a
-  );
+.hr-hero .hr-avatars__item[data-tone="3"] {
+  background: linear-gradient(160deg, #c7cfa8, #55633a);
 }
 
-.hr-avatars__item[data-tone="4"] {
-  background: linear-gradient(
-    160deg,
-    #d6c3d9,
-    #5a3f66
-  );
+.hr-hero .hr-avatars__item[data-tone="4"] {
+  background: linear-gradient(160deg, #d6c3d9, #5a3f66);
 }
 
 /* =========================================
    HERO TYPOGRAPHY
+   (class-based, so global h1 / p rules can't override it)
 ========================================= */
 
-.hr-card h1 {
+.hr-hero .hr-card__title {
   max-width: 13em;
 
   margin: clamp(18px, 2vw, 30px) 0 0;
@@ -231,11 +213,12 @@
   line-height: .95;
   letter-spacing: -.06em;
   font-weight: 500;
+  color: #fff;
 
   text-wrap: balance;
 }
 
-.hr-card p {
+.hr-hero .hr-card__text {
   max-width: 34em;
 
   margin: clamp(16px, 1.8vw, 28px) 0 0;
@@ -253,7 +236,7 @@
    HERO BUTTON
 ========================================= */
 
-.hr-btn {
+.hr-hero .hr-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -281,7 +264,7 @@
     color .25s;
 }
 
-.hr-btn:hover {
+.hr-hero .hr-btn:hover {
   background: var(--hr-hover);
   color: #fff;
 
@@ -290,32 +273,35 @@
   box-shadow: 0 10px 30px rgb(99 54 78 / .45);
 }
 
+.hr-hero .hr-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 /* =========================================
    SCROLL REVEAL ANIMATION
 ========================================= */
 
-.hr.is-armed .hr-reveal {
+.hr-hero.is-armed .hr-reveal {
   opacity: 0;
   translate: 0 28px;
 }
 
-.hr.is-armed.is-in .hr-reveal {
+.hr-hero.is-armed.is-in .hr-reveal {
   opacity: 1;
   translate: 0 0;
 
   transition:
     opacity .8s ease var(--d, 0s),
-    translate .8s cubic-bezier(.2, .7, .2, 1)
-    var(--d, 0s);
+    translate .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s);
 }
 
 /* Preserve button hover during reveal */
 
-.hr.is-armed.is-in .hr-btn.hr-reveal {
+.hr-hero.is-armed.is-in .hr-btn.hr-reveal {
   transition:
     opacity .8s ease var(--d, 0s),
-    translate .8s cubic-bezier(.2, .7, .2, 1)
-    var(--d, 0s),
+    translate .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s),
     transform .25s,
     box-shadow .25s,
     background .25s,
@@ -327,38 +313,39 @@
 ========================================= */
 
 @media (max-width: 760px) {
-  .hr {
+  .hr-hero {
     --hr-radius: 26px;
-    --hr-header-h: 84px;
 
     /* Independent mobile spacing */
     --hr-padding-x: 8px;
 
-    padding-bottom: 12px;
+    /* Equal top and bottom, matching the card height below */
+    padding: 12px 0;
   }
 
-  .hr .hr__inner {
+  .hr-hero .hr-hero__inner {
     width: calc(100% - 2 * var(--hr-padding-x));
     max-width: none;
     margin-inline: auto;
     padding-inline: 0;
   }
 
-  .hr-card {
-    height: calc(100svh - 12px);
+  .hr-hero .hr-card {
+    height: calc(100vh - 24px);
+    height: calc(100svh - 24px);
     min-height: 600px;
   }
 
-  .hr-card__content {
+  .hr-hero .hr-card__content {
     padding: 0 20px 36px;
   }
 
-  .hr-proof {
+  .hr-hero .hr-proof {
     flex-direction: column;
     gap: 10px;
   }
 
-  .hr-card h1 {
+  .hr-hero .hr-card__title {
     font-size: clamp(38px, 11.5vw, 56px);
   }
 }
@@ -368,14 +355,14 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .hr *,
-  .hr *::before,
-  .hr *::after {
+  .hr-hero *,
+  .hr-hero *::before,
+  .hr-hero *::after {
     animation: none !important;
     transition: none !important;
   }
 
-  .hr.is-armed .hr-reveal {
+  .hr-hero.is-armed .hr-reveal {
     opacity: 1;
     translate: none;
   }
