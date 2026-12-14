@@ -51,24 +51,16 @@
   position: absolute;
   z-index: -2;
 
-  top: 5%;
-  left: 50%;
-
-  width: 88%;
-  height: 88%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
 
-  object-fit: contain;
+  object-fit: cover;
   object-position: center top;
-
-  transform: translateX(-50%);
 
   pointer-events: none;
 }
-
-/* =========================================
-   SOFT BLACK OVERLAY
-========================================= */
 
 .vg-vehicle-cta__shade {
   position: absolute;
@@ -220,10 +212,11 @@
   }
 
   .vg-vehicle-cta__image {
-    top: 8%;
-    width: 112%;
-    height: 56%;
-  }
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-position: center top;
+}
 
   .vg-vehicle-cta__shade {
     background: linear-gradient(

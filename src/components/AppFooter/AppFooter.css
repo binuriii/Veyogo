@@ -119,7 +119,7 @@
 /* Smaller inner-page links */
 .vg-motor-footer .footer-brand p,
 .footer.vg-motor-footer a:not(.vg-motor-footer__wordmark) {
-  color: var(--vf-muted);
+  color: #ffffff;
   font-size: var(--vf-link-size);
   font-weight: 400;
   line-height: 1.55;
@@ -129,7 +129,7 @@
 }
 
 .vg-motor-footer .footer-brand p.vg-motor-footer__copyright {
-  color: rgba(255, 255, 255, .65);
+  color: rgba(255, 255, 255, 0.65);
   margin-bottom: 4px;
 }
 
@@ -172,22 +172,6 @@
   border-radius: 7px;
   padding: 8px 12px;
 }
-
-.vg-motor-footer__motion {
-  appearance: none;
-  background: none;
-  border: 0;
-  padding: 0;
-  margin-top: 4px;
-  color: var(--vf-muted);
-  font: inherit;
-  font-size: 12px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.vg-motor-footer__motion:hover { color: #fff; }
 
 /* Keep the original Motorium-style silver wordmark at the bottom. */
 .vg-motor-footer__wordmark-wrap {
@@ -245,4 +229,10 @@
   }
   .vg-motor-footer__motion { display: none; }
   .footer.vg-motor-footer a { transition: none; }
+}
+.vg-motor-footer__wordmark text {
+  font-family: var(--font-wordmark, Inter, Arial, sans-serif);
+  font-size: 272px;
+  font-weight: 600;
+  letter-spacing: -9px;
 }
